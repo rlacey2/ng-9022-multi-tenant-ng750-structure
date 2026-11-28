@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { ToastService } from './toast.service'
+import { NotificationService } from './notification.service';
+ 
 
 @Component({
   selector: 'app-toast-container',
@@ -8,7 +9,7 @@ import { ToastService } from './toast.service'
     <!-- Floating view stack canvas overlay pinned to top-right -->
     <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;">
       
-      @for (toast of toastService.toasts(); track toast.id) {
+      @for (toast of notificationService.notifications(); track toast.id) {
         <div class="toast show mb-2 shadow-lg border-0" 
              role="alert" 
              aria-live="assertive" 
@@ -34,7 +35,7 @@ import { ToastService } from './toast.service'
             <button type="button" 
                     class="btn-close" 
                     [class.btn-close-white]="toast.type !== 'warning' && toast.type !== 'info'"
-                    (click)="toastService.dismiss(toast.id)" 
+                    (click)="notificationService.dismiss(toast.id ?? 0)" 
                     aria-label="Close"></button>
           </div>
           
@@ -50,5 +51,5 @@ import { ToastService } from './toast.service'
   `
 })
 export class ToastContainerComponent {
-  toastService = inject(ToastService);
+  notificationService = inject(NotificationService);
 }

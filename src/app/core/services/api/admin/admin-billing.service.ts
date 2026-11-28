@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
  
 import { createCacheContext } from '../../../../shared/utils/http-cache.util';
 import { AppInitService } from '../../../auth/services/appinit/appinit.service';
+import { TenantService } from '../../../http/tenant.service';
 
 //20261113 extracted from SecureAPIService
 @Injectable({
@@ -11,10 +12,10 @@ import { AppInitService } from '../../../auth/services/appinit/appinit.service';
 })
 export class AdminBillingService {
   private http = inject(HttpClient);
-  private appInit: any = inject(AppInitService);
+  private tenantService = inject(TenantService);
 
   private get cId(): string { //20261113 dynamic getter prevents undefined cId if service loads before AppInitService finishes
-    return this.appInit.get_cId();
+    return this.tenantService.cId();
   }
 
   // stripe reports

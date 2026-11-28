@@ -3,6 +3,7 @@
   "/alwaysRebuildAfterNewRoute/": {
     "target": "https://127.0.0.1:4444",
     "secure": false,
+        "changeOrigin": true,
     "logLevel": "debug"
   },
  
@@ -10,6 +11,7 @@
     "target": "https://127.0.0.1:4444",
     "secure": false,
     "logLevel": "debug",
+        "changeOrigin": true,
     "timeout": 0
   },
 
@@ -17,6 +19,7 @@
     "target": "https://127.0.0.1:4444",
     "secure": false,
     "logLevel": "debug",
+        "changeOrigin": true,
     "timeout": 0
   }
  

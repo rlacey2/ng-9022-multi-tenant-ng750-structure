@@ -2,10 +2,11 @@
   [matMenuTriggerFor]="utility" aria-label="Utility menu" aria-expanded="false">
   ⚙️ Utility
 </button>
-
+ 
 <mat-menu #utility="matMenu" class="menu-a">
   <a mat-menu-item routerLink="/secure/dbtasks">DB Tasks</a>
-  <button mat-menu-item [matMenuTriggerFor]="subTasks">Task Tab...</button>
+
+  <button mat-menu-item [matMenuTriggerFor]="subTasks"  clickOnlySubmenu   >Task Tab...</button>
   <a mat-menu-item class="font0_625" routerLink="/secure/useraccount">
     {{ user()?.email }}
   </a>
@@ -14,12 +15,9 @@
     Tuning</button>
 
 
-<button mat-menu-item [matMenuTriggerFor]="frameModifiers">Frame Modifiers</button>
+<button mat-menu-item [matMenuTriggerFor]="frameModifiers" clickOnlySubmenu>Frame Modifiers</button>
  
-
-
-
-
+ 
   <button class="btn   px-1 fw-bold shadow-sm transition-all text-white border w-100"
     [attr.Class]="authService.isAuthenticated() ? 'btn bg-danger-subtle text-danger-emphasis border-danger-subtle w-100' : 'btn-success'"
     (click)="logout()">
@@ -37,7 +35,7 @@
 
 <mat-menu #subTasks="matMenu" class="menu-b">
   @for (tab of dbTaskTabs; track tab.index) {
-  <a mat-menu-item routerLink="/se cure/dbtasks" [queryParams]="tab.index === 0 ? null : { tab: tab.index }">
+  <a mat-menu-item routerLink="/secure/dbtasks" [queryParams]="tab.index === 0 ? null : { tab: tab.index }">
     {{ tab.label }}
   </a>
   }

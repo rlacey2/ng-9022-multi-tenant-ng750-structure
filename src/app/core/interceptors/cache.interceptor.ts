@@ -6,7 +6,8 @@ import { HttpHandlerFn, HttpRequest, HttpResponse } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { finalize, shareReplay, tap } from 'rxjs/operators';
 import { HttpCacheService } from './http-cache.service';
-import { CACHE_KEY, CACHE_TTL, CACHEABLE, PREFIX_DELETE } from '../../../shared/constants/cache.tokens';
+import { PREFIX_DELETE, CACHEABLE, CACHE_KEY, CACHE_TTL } from '../../shared/constants/cache.tokens';
+ 
 
 export function CacheInterceptor(req: HttpRequest<any>, next: HttpHandlerFn) {
 

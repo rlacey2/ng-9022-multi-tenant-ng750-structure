@@ -1,4 +1,4 @@
-import { Injectable, Optional, SkipSelf, inject, signal } from '@angular/core';
+import { Injectable, Optional, Service, SkipSelf, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, firstValueFrom } from 'rxjs';
 import { HttpCacheService } from '../../../interceptors/http-cache.service';
@@ -6,7 +6,7 @@ import { environment as env } from '../../../../../environment/environment';
  
 
  
-@Injectable({ providedIn: 'root' }) //20261113 removed stray @//Injectable comment above
+@Service() // Angular 22 shorthand for @Injectable({ providedIn: 'root' }) //20261113 removed stray @//Injectable comment above
 export class AppInitService {
 
     public cId: string  ;
@@ -32,18 +32,7 @@ export class AppInitService {
          
           throw new Error('AppInitService is already loaded')
         }
-
-
-        //  console.log('AppInitService->constructor()');
-        /*
-        console.log('check here for existing token');
-        if (localStorage.getItem('accessToken') && localStorage.getItem('currentUser')) {
-            // there is a token, use it to suggest authenticated
-            console.log(localStorage.getItem('currentUser'));
-        }
-*/
-
-        // const accessToken = localStorage.getItem('accessToken') || 'no token';
+ 
     }
 
     public get_cId(): string   {

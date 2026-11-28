@@ -90,7 +90,7 @@ When login sets this.currentUser.set(user), startTracking() runs automatically.
   extendSession(): void {
     this._showWarningModal.set(false);
     this.stopCountdownTicker();
-    this.authService.refreshToken().subscribe({
+    this.authService.refreshAccessToken().subscribe({
       next: () => this.startTracking(),
       error: () => this.handleFinalTimeout()
     });

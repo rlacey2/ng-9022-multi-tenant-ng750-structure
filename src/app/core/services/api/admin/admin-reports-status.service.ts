@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
  
 import { createCacheContext } from '../../../../shared/utils/http-cache.util';
 import { AppInitService } from '../../../auth/services/appinit/appinit.service';
+import { TenantService } from '../../../http/tenant.service';
 
 //20261113 extracted from SecureAPIService
 @Injectable({
@@ -11,16 +12,16 @@ import { AppInitService } from '../../../auth/services/appinit/appinit.service';
 })
 export class AdminReportsStatusService {
   private http = inject(HttpClient);
-  private appInit: any = inject(AppInitService);
+  private tenantService = inject(TenantService);
 
   private readonly endPointCustomReports = '/api/v3/admin/reports/customReports/';
 
   private get cId(): string { //20261113 dynamic getter prevents undefined cId if service loads before AppInitService finishes
-    return this.appInit.get_cId();
+     return this.tenantService.cId();
   }
 
   private get versiondb(): string { //20261113 dynamic getter avoids reading appConfig before Init() resolves
-    return this.appInit.appConfig?.['versiondb'] || 'ng750';
+    return this.tenantService.versiondb()
   }
 
   // status/statistics

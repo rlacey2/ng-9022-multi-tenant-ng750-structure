@@ -1,7 +1,7 @@
 // src/app/core/services/workspace-settings.service.ts
-import { Injectable, signal } from '@angular/core';
+import { Injectable, Service, signal } from '@angular/core';
 
-@Injectable({ providedIn: 'root' })
+@Service() // Angular 22 shorthand for @Injectable({ providedIn: 'root' })
 export class WorkspaceSettingsService {
   readonly contextInspector = signal<boolean>(true);
   readonly runtimeVariableToggle = signal<boolean>(true);

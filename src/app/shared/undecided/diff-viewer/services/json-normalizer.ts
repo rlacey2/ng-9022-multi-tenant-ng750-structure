@@ -1,5 +1,5 @@
 
-import { Injectable } from '@angular/core';
+import { Injectable, Service } from '@angular/core';
 import { MasterOrderRule } from '../models/diff-viewer.models';
 
 // 20261108  21:09:00 - Define the positioning options for JSON object keys.
@@ -17,7 +17,7 @@ Configuration	Result
 */
  
 
-@Injectable({ providedIn: 'root' })
+@Service() // Angular 22 shorthand for @Injectable({ providedIn: 'root' })
 export class JsonNormalizer {
 
   /**

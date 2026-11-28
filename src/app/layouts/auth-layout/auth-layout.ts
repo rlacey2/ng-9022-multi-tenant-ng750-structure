@@ -13,7 +13,7 @@ import { GlobalHeaderComponent } from '../../shared/components/global-header/glo
 import { NavigationService } from '../../core/services/navigation.service.ts';
 import { SessionTimeoutService } from '../../core/auth/services/session-timeout.service';
 import { TimeoutModalComponent } from '../../shared/components/timeout-modal/timeout-modal.component';
-import { ToastContainerComponent } from '../../core/services/toast/toast-container';
+import { ToastContainerComponent } from '../../core/services/notify/notification.container';
  
 @Component({
   selector: 'app-auth-layout',

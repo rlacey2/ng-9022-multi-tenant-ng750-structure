@@ -1,5 +1,5 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { computed, effect, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import { computed, effect, inject, Injectable, PLATFORM_ID, Service, signal } from '@angular/core';
 import { CookieConsent } from '../models/cookie-consent.model';
 import { COOKIE_CONSENT_OPTIONS, COOKIE_FEATURES, COOKIE_FEATURE_SET } from '../config/cookie.config';
 
@@ -7,7 +7,7 @@ const STORAGE_KEY = 'ng-9022-cookie-consent-granted';
 const COOKIE_NAME = 'ng-9022-cookie-consent-granted';
 
 // 20261105: Central service for consent state and browser persistence.
-@Injectable({ providedIn: 'root' })
+@Service() // Angular 22 shorthand for @Injectable({ providedIn: 'root' })
 export class CookieService {
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));

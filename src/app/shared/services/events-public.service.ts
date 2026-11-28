@@ -9,7 +9,7 @@ may need to take into consideration promotion and ebt backdoors
 
 */
 
-import { Injectable , inject, signal} from '@angular/core';
+import { Injectable , Service, inject, signal} from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { BehaviorSubject, of, throwError } from 'rxjs';
 import { map, catchError, take } from 'rxjs/operators';
@@ -19,8 +19,9 @@ import { AppInitService } from '../../core/auth/services/appinit/appinit.service
 import { PublicAPIService } from '../../core/services/api/public/public-api.service';
 import { BLOCKING_FULL_SCREEN_DIALOG_OPTIONS } from '../constants/constants';
 import { InstructionsPopupComponent } from '../../features/public/instructions/instructionspopup';
+import { TenantService } from '../../core/http/tenant.service';
 
-@Injectable({ providedIn: 'root' })
+@Service() // Angular 22 shorthand for @Injectable({ providedIn: 'root' })
 export class EventsPublicService {
 
 
@@ -53,6 +54,7 @@ export class EventsPublicService {
     private appInit = inject(AppInitService)
     private publicAPIService = inject(PublicAPIService)
     private matDialog =inject(MatDialog)
+     private tenantService: any = inject(TenantService)
 
 
   constructor(
@@ -121,7 +123,7 @@ this.checkEventsEnabled()
     */
 
     // do not confuse appInit.appConfig['versiondb'] which is a db row filter to appInit.appConfig['version'] from package.json
-    let versiondb = this.appInit.appConfig['versiondb'] || "ng750" // 20220528 to ignore v1 ng1 events
+    let versiondb = this.tenantService.versiondb() // 20220528 to ignore v1 ng1 events
     const filterBody = { filter: { cId: this.appInit.cId, versiondb: versiondb, ...filters } };
   
     // these are the events, if any that are availiable

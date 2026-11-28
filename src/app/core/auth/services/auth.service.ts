@@ -24,7 +24,7 @@ export class AuthService {
 
   readonly currentUser = signal<UserProfile | null>(this.initializeUserFromStorage());
   readonly isAuthenticated = computed(() => this.currentUser() !== null);
-  private accessToken: string | null = localStorage.getItem('access_token');
+  private accessToken: string | null = localStorage.getItem('accessToken');
 
 
   //private currentUserSignal = signal<UserProfile | null>(null);
@@ -86,27 +86,24 @@ export class AuthService {
     // console.log(data);
     return this.http.post<User>(url, { userValues: data }); // .post('/login') 
   }
+ 
 
-
-
-
-
-
-  refreshToken(): Observable<string | null> {
+  refreshAccessToken(): Observable<string | null> {
 console.log('refreshToken   FIX THIS ')
 
     const currentRefresh = localStorage.getItem('refresh_token');
     if (!currentRefresh) return of(null);
 
     const newAccessToken = 'mock_renewed_access_jwt_' + Date.now();
-    localStorage.setItem('access_token', newAccessToken);
+    localStorage.setItem('accessToken', newAccessToken);
     this.accessToken = newAccessToken;
     this.updateLastActivityTimestamp();
-    return of(newAccessToken).pipe(delay(400));
+    return of(newAccessToken);
+  // return of(newAccessToken).pipe(delay(400));
   }
 
   loginWithPropagatedTokens(): void {
-    this.accessToken = localStorage.getItem('access_token');
+    this.accessToken = localStorage.getItem('accessToken');
     const storedUser = localStorage.getItem('user_profile');
     if (storedUser) {
       this.currentUser.set(JSON.parse(storedUser));
@@ -119,7 +116,7 @@ console.log('refreshToken   FIX THIS ')
     console.trace('LOGOUT CALLED, isCrossTabEviction:', isCrossTabEviction);
     this.accessToken = null;
     if (!isCrossTabEviction) {
-      localStorage.removeItem('access_token');
+      localStorage.removeItem('accessToken');
       localStorage.removeItem('refresh_token');
       localStorage.removeItem('user_profile');
       localStorage.removeItem('last_activity_timestamp');
@@ -198,7 +195,7 @@ private initializeUserFromStorage(): UserProfile | null {
   if (!storedUser) return null;
 
   try {
-    this.accessToken = localStorage.getItem('access_token');
+    this.accessToken = localStorage.getItem('accessToken');
     return JSON.parse(storedUser) as UserProfile;
   } catch {
     localStorage.clear();

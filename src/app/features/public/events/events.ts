@@ -378,7 +378,8 @@ currentEventId = linkedSignal<number>(( ) => {
 
   changeURL(hash: any) {
     // console.log(hash)
-    alert('fix this')
+    console.log('changeURL    fix this')
+    //alert('fix this')
     /*
     setTimeout(() => {
       this.location.replaceState(hash);
@@ -405,7 +406,7 @@ currentEventId = linkedSignal<number>(( ) => {
       const dialogConfirmRef = this.dialogService.dirtyWarning();
       dialogConfirmRef.afterClosed()
         .subscribe({
-          next: value => {
+          next: (value: any) => {
             // console.log(`Dialog sent: ${value}`);
             if (value === true) {
               //  console.log('TRUE');

@@ -1,0 +1,104 @@
+ <ng-content> <!-- <purgelist> </purgelist> <purgelist></purgelist></purgelist> -->
+            <!-- archived data awaiting a final purge
+          now async so might be a jump -->
+ 
+          @if (statusArchivedWithData.length === 0) {
+            <h2>&nbsp; </h2> <!-- placebo to minimise flicker when this comes in-->
+<!-- 
+	 <div class="font0_625 opacity-50">
+     Events to purge will appear when relevant
+   </div>
+   -->
+           
+  }
+            @else {
+            <mat-expansion-panel class="archivedWithDataContainer ">
+              <!-- only appears if archived with data -->
+     
+              <mat-expansion-panel-header>
+                Data To Purge?
+              </mat-expansion-panel-header> 
+    
+              <ng-template matExpansionPanelContent>
+                @if (statusArchivedWithData.length > 0) {
+                <div class="h-100 d-flex flex-column">
+                  <div class=" mb-1 flex-shrink-1">
+                    <span class="w-100">Data detected: t10, possibly t12 -
+                     Use [Purge Data Only] or [Delete Event 100%] when appropriate.</span>
+                  </div>
+    
+                  <div class="d-flex flex-shrink-1">
+                    <div class="flex1 abs-w-70 ms-2">
+                      eventId
+                    </div>
+                    <div class="flex9">
+                      Name
+                    </div>
+                    <div class="flex8">
+                      Until
+                    </div>
+                    <div class="flex1 abs-w-150">
+                      event status
+                    </div>
+                    <div class="flex1">
+                      t10
+                    </div>
+                    <div class="flex3">
+                      <!-- placebo -->
+                    </div>
+    
+                  </div>
+    
+                  <div class="scroll-y border border-2" style="height: 55%">
+                  @for (W of gvs_statusArchivedWithData2(); track $index; let index = $index) {
+                  <div class="d-flex  align-items-center  archivedWithData">
+    
+                    <div class="d-flex justify-content-between abs-w-70 nopadding pe-2">
+                      <span class="pe-2">{{ (index+1) }}&rpar;</span>
+                      <span class="pe-1 text-end">{{W['eventId']}}</span>
+                    </div>
+    
+                    <div class="flex9 text-start nowrapping">
+                      {{W['name']}}
+                    </div>
+    
+                    <div class="flex9 text-start  ">
+                      <!-- flex: 3,2,2 in the details row below for column alignment -->
+                      {{W['active_finish_date']| date: "dd/MM/yyyy '-' HH:mm"}}
+                    </div>
+    
+                    <div class="flex1 abs-w-150">
+                      {{W['eventstatus']}}
+                    </div>
+                    <div class="flex1">
+                      {{W['t10total']}}
+                    </div>
+    
+                    <div class="flex3">
+                      <div class="flex3 d-flex justify-content-between align-self-start cmsSelBtn">
+                        <!-- BUTTONS for an event -->
+                        <!--  20240705 not needed if choose others and preview
+                          <button type="button"   class="navh2stat abs-w-50" aria-label="Draft" (click)="loadView('/secure/draft', W['eventId'])">Draft</button>
+      -->
+                        <button type="button"   class="navh2stat abs-w-50 ms-2"
+                          aria-label="Admin" (click)="loadView('/secure/admin' , W['eventId'])">Admin</button>  
+                    
+                        <button type="button"  aria-label="CMS" class="navh2stat abs-w-50 ms-2" aria-label="CMS" (click)="loadView('/secure/cms' , W['eventId'])">
+                          CMS
+                        </button>
+                        <button type="button"  aria-label="Tasks" class="navh2stat abs-w-50 ms-2" (click)="loadView('/secure/dbtasks' , W['eventId'])">
+                          Tasks
+                        </button>
+                       
+                      </div>
+                    </div>
+                  </div>
+                  }
+                  </div>
+                </div>
+                }
+              </ng-template>
+    
+            </mat-expansion-panel>
+            }
+ </ng-content>

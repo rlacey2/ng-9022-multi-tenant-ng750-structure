@@ -12,6 +12,7 @@ import { AdminReportsStatusService } from './api/admin/admin-reports-status.serv
 import { AdminSigninService } from './api/admin/admin-signin.service';
 import { AdminUsersService } from './api/admin/admin-users.service';
 import { AppInitService } from '../auth/services/appinit/appinit.service';
+import { TenantService } from '../http/tenant.service';
 
 /**
  * @deprecated //20261113 Thin delegation facade forwarding to domain services.
@@ -24,7 +25,7 @@ import { AppInitService } from '../auth/services/appinit/appinit.service';
 )
 export class SecureAPIService {
 
-  private appInit: any = inject(AppInitService);
+  private tenantService = inject(TenantService);
   private publicApi = inject(PublicAPIService); //20261113
 
   private billing = inject(AdminBillingService); //20261113
@@ -38,15 +39,16 @@ export class SecureAPIService {
 
   //20261113 dynamic getters kept temporarily in case legacy components read these properties directly
   get cId(): string {
-    return this.appInit.get_cId();
+    return this.tenantService.cId()
   }
 
   get versiondb(): string {
-    return this.appInit.appConfig?.['versiondb'] || 'ng750';
+       return this.tenantService.version()
   }
 
   constructor() {
-    this.appInit['statusVisited'] = true; // 20240504 to flag to public side if SAFEPIPE is availabe for jsonio
+    console.log('2027 fix this statusVisited = true')
+ //   this.appInit['statusVisited'] = true; // 20240504 to flag to public side if SAFEPIPE is availabe for jsonio
   }
 
   // --- Moved to PublicAPIService --- //20261113

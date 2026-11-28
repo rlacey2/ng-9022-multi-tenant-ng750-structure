@@ -1,5 +1,5 @@
 // form-field-preferences.service.ts
-import { Injectable, Provider, WritableSignal, computed, effect, inject, signal } from '@angular/core';
+import { Injectable, Provider, Service, WritableSignal, computed, effect, inject, signal } from '@angular/core';
 import {
   MAT_FORM_FIELD_DEFAULT_OPTIONS,
   MatFormFieldAppearance,
@@ -70,7 +70,7 @@ const DEFAULTS = {
   density: 'comfortable' as FormFieldDensity,
 };
  
-@Injectable({ providedIn: 'root' })
+@Service() // Angular 22 shorthand for @Injectable({ providedIn: 'root' })
 export class FormFieldPreferencesService {
   readonly appearance: WritableSignal<MatFormFieldAppearance> = signal(DEFAULTS.appearance);
   readonly subscriptSizing: WritableSignal<SubscriptSizing> = signal(DEFAULTS.subscriptSizing);

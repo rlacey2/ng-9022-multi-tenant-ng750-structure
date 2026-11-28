@@ -15,9 +15,11 @@ export class NavigationService {
     { label: '🔑 Login', path: '/login', visibility: 'publicOnly' },
 
     { label: 'Status', path: '/secure/status', visibility: 'authenticatedOnly' },
-    { label: 'CMS', path: '/secure/cms', visibility: 'authenticatedOnly' },
+
 
     { label: 'Admin', path: '/secure/admin', visibility: 'authenticatedOnly' },
+
+      { label: 'CMS', path: '/secure/cms', visibility: 'authenticatedOnly' },  
     { label: 'Draft', path: '/secure/draft', visibility: 'authenticatedOnly' },
     { label: '⚙️ Settings', path: '/secure/useraccount', visibility: 'authenticatedOnly' } 
   ];

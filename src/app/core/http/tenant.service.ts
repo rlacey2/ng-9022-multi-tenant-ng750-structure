@@ -1,4 +1,4 @@
-import { Injectable, inject, signal, computed, effect } from '@angular/core';
+import { Injectable, inject, signal, computed, effect, Service } from '@angular/core';
 
 import { DOCUMENT } from '@angular/common';
 import { AppInitService } from '../auth/services/appinit/appinit.service';
@@ -31,13 +31,19 @@ export interface TenantTheme {
 }
 
 
-@Injectable({ providedIn: 'root' })
+@Service() // Angular 22 shorthand for @Injectable({ providedIn: 'root' })
 export class TenantService {
 
   private document = inject(DOCUMENT);
 
-  private readonly _cId = signal<string | null>(null);  // _tenantId
+  private readonly _cId = signal<string>('');  // _tenantId
   readonly cId = this._cId.asReadonly();
+
+  private readonly _version = signal<string>('');  //  
+  readonly version = this._cId.asReadonly();
+
+  private readonly _versiondb = signal<string>('');  //  
+  readonly versiondb = this._cId.asReadonly();
 
 
   private readonly _isLiveSystem = signal<boolean>(false);
@@ -171,6 +177,10 @@ export class TenantService {
 
     console.log('setting tenant')
     this._cId.set(cId)
+     this._version.set( tenant?.['version'] ?? ''  )
+
+      this._versiondb.set( tenant?.['versiondb'] ?? ''  )
+ 
  
     console.log('check this is set on login')
     let isAuthenticated = !!tenant?.['authenticatedUsername'];

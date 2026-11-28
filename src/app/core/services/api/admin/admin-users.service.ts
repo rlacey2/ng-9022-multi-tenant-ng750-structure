@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { shareReplay } from 'rxjs/operators';
 import { AppInitService } from '../../../auth/services/appinit/appinit.service';
+import { TenantService } from '../../../http/tenant.service';
  
 //20261113 extracted from SecureAPIService
 @Injectable({
@@ -10,10 +11,10 @@ import { AppInitService } from '../../../auth/services/appinit/appinit.service';
 })
 export class AdminUsersService {
   private http = inject(HttpClient);
-  private appInit: any = inject(AppInitService);
+  private tenantService = inject(TenantService);
 
   private get cId(): string { //20261113 dynamic getter prevents undefined cId if service loads before AppInitService finishes
-    return this.appInit.get_cId();
+    return this.tenantService.cId();
   }
 
   usersList(optionsBody: any): Observable<any> {

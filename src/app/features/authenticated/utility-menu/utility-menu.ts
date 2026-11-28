@@ -8,13 +8,14 @@ import { FormFieldSettingsDialogComponent } from "../../../core/services/formfie
 import { MatDialog } from "@angular/material/dialog";
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { WorkspaceSettingsService } from "../../../core/services/workspace-settings.service";
+import { ClickOnlySubmenuDirective } from "../../../shared/directives/clickOnlySubmenu.directive";
 
 @Component({
   selector: 'app-utility-menu',
     templateUrl: './utility-menu.html',
       styleUrl: './utility-menu.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatMenuModule, MatButtonModule, MatIconModule, RouterLink,     MatSlideToggleModule  ],
+  imports: [MatMenuModule, MatButtonModule, MatIconModule, RouterLink,     MatSlideToggleModule , ClickOnlySubmenuDirective  ],
 
 })
 

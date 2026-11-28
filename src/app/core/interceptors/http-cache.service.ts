@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, Service } from '@angular/core';
 import { HttpEvent } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
@@ -7,7 +7,7 @@ interface CacheEntry {
   expiry: number;
 }
 
-@Injectable({ providedIn: 'root' })
+@Service() // Angular 22 shorthand for @Injectable({ providedIn: 'root' })
 export class HttpCacheService {
 
   private singletonGuard = inject(HttpCacheService, { skipSelf: true, optional: true });
