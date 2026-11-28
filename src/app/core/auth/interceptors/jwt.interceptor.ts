@@ -1,3 +1,5 @@
+// ALPHA
+
 import { HttpEvent, HttpHandlerFn, HttpInterceptorFn, HttpRequest, HttpErrorResponse } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { AuthService } from '../services/auth.service';
@@ -15,6 +17,15 @@ export const JwtInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, nex
   if (token) {
     authReq = addTokenHeader(req, token);
   }
+
+
+  /*
+  main interceptor log, notice it is rxjs    accessToken logic now so first fail try to refresh
+  */
+
+  // 20250831 AAAAAAAAAAAAAHHHHHHHH 2 days lost to 
+  // intially done code inside a TAP and cost me two days as not processing/returning  the handleUnauthorizedAccessToken return
+
 
   return next(authReq).pipe(
     catchError((error) => {
@@ -59,3 +70,10 @@ function handle401Error(request: HttpRequest<unknown>, next: HttpHandlerFn, auth
     );
   }
 }
+
+
+ 
+
+
+
+

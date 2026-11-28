@@ -1,0 +1,1157 @@
+// styles2026.scss styles.scss
+
+@use '@angular/material' as mat;
+@use 'style-theme-colors' as colors;
+
+@use '../../node_modules/bootstrap/scss/bootstrap-grid.scss';
+@use '../../node_modules/bootstrap/dist/css/bootstrap.min.css';
+
+// @import '@danielmoncada/angular-datetime-picker/assets/style/picker.min.css';
+
+
+/* You can add global styles to this file, and also import other style files */
+:root {
+    // navigation menu an items, use contrast colors: background, text, hover etc
+    // top nav bar
+    --nav-bg-default: #F4F2ED; // navbar of jmb.ie
+    --nav-menu-item-color: black;
+    --nav-menu-item-bg-color-hover: grey;
+    --nav-menu-item-color-hover: yellow;
+    --nav-menu-font-size: 16px;
+    --nav-menu-height: 36px;
+
+    --bg-default: yellow;
+
+    /* nav related */
+
+    --mobile-menu-top: calc(var(--nav-menu-height) - 4px); // may need to adjust relative to nav-menu-height
+    --mobile-menu-width: 180px;
+    --menu-transition: 0.5s ease-in-out; // responsive slide in/out
+    --menu-item-hover-transition: 0.8s ease-in-out;
+    --nav-menu-local-height: var(--nav-menu-height);
+
+
+    //}
+    //:root {
+    // promote to root later
+
+    // sidemenus/drawers
+    --msc-top: 70px; // var(--msc-top, 80px)
+    // msn mat side nav
+    --msn-bg-color: #F4F2ED; // var(--msn-bg-color, red)
+    --msn-sidebar-width: 130px; // var(--msn-sidebar-width, 120px)
+    --msn-btn-height: 26px; // var(--msn-btn-height, 28px)
+    --msn-btnxs-height: 24px; // var(--msn-btnxs-height, 26px)
+    --msn-btnxs2-height: 22px; // var(--msn-btnxs2-height, 22px)
+    --msn-default-border-color: rgb(186, 221, 242); // var(--msn-default-border-color, black)
+    --msn-btn-rounding: 16px; // var(--msn-btn-rounding, 16px)
+    --msn-btn-bg-hover: aquamarine; // var(--msn-btn-bg-hover, aquamarine)
+    --msn-btn-hover-padding: 10px; // var(--msn-btn-hover-padding, 10px) // allows a visual flick jump
+    --msn-btn-color: rgb(73, 73, 204); // var(--msn-btn-color, red)
+    --msn-btn-arrow-size-font-size: 16px; // var(--msn-btn-arrow-size-font-size, 20px)
+    --msn-btn-bg-color: white; // var(--msn-btn-bg-color, white)
+    --msn-btn-border-color: black; // var(--msn-btn-border-color, white)
+    --msn-btn-z-index: 2; // var(--msn-btn-z-index, 4)
+    --msn-btn-bg-color: white; // var(--msn-btn-bg-color, white)
+
+    --msn-btn-transition: ease-in-out 0.8s; // var(--msn-btn-transition,    ease-in-out 0.8s)
+    --default-transition: ease-in-out 0.8s; // var(--default-transition,    ease-in-out 0.8s)
+
+    // msc mat sidenav content in the middle i.e. essentially the main content body
+    --msc-padding: 6px; // var(--msc-padding, 8px)
+    --msc-bg-color: white; // var(--msc-bg-color, red)
+
+    // mat tabs
+    // mat tabs
+    --mtg-bg-color: rgb(196, 175, 166); // var(--msn-btn-color, red)
+    --mtg-font-size: 26px; // var(mtg-font-size, 26px)
+
+    --accordion-info-bg-color: rgb(248, 247, 215); // var(--msn-btn-color, yellow)
+    --accordion-info-bg-color-hover: rgb(190, 246, 185); // var(--msn-btn-color, green)
+
+ 
+    // set by company theme WIP
+
+    @property --nav-background {
+        syntax: "<color>";
+        inherits: false;
+        initial-value: var(--nav-bg-default, pink); // #e0564f;
+    }
+
+}
+
+// 20260418
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #ccc;
+  border-top-color: #000;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+
+.dvh-100 {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.dvh-95 {
+    min-height: 95vh;
+    min-height: 95dvh;
+}
+
+.qwertyu { background-color: yellow;}
+.field2-yesno { min-width: 100px; max-width: 100px;}
+
+
+.AdvancedDataTable > td.col-even,
+.AdvancedDataTable  > th.col-even {
+    background-color: yellow;
+}
+
+table .AdvancedDataTable td.col-odd,
+table .AdvancedDataTable th.col-odd {
+    background-color: #ffffff;
+}
+
+
+html,
+body {
+
+    // font-family: Roboto, "Helvetica Neue", sans-serif; if enabled causes status->db tasks button to wrapp
+    @include mat.theme((color: colors.$primary-palette,
+            typography: Roboto,
+            density: -3 // see floating label and label-scale cf densityHACK
+        )); // minus values   -1 to -5; -5 smallest height -1 needed for appearance=fill label to appear
+
+    animation: none !important; // https://angular.dev/guide/animations/migration#animating-a-transition
+    transition: none !important;
+
+    margin: 0;
+    height: 100dvh; //100%;
+
+    // both for hidden nav2 partial problem, causes a scroll jump on first load??
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    @include mat.theme((color: colors.$primary-palette,
+            typography: Roboto,
+            density: -5)); // minus values   -1 to -5; -5 smallest height
+}
+
+html {
+    color-scheme: light; // browser standard based on o/s used in nav bar toggle could peristent to localstorage
+}
+
+html.dark {
+    color-scheme: dark; // browser standard based on o/s used in nav bar toggle could peristent to localstorage
+}
+
+html {
+    overflow: hidden;
+}
+
+.no-animation {
+    animation: none !important;
+    transition: none !important;
+}
+
+main {
+    // contains router-outlet so 
+    padding: 0px;
+}
+
+.bg-default {
+    background: var(--bg-default);
+}
+
+.bg-sidemenu {
+    background: var(--msn-bg-color);
+}
+
+.hg-sb ul {
+
+    // side menu 
+
+    li a {
+        color: black;
+        padding-left: 6px;
+    }
+}
+
+.scroll-y,
+.scroll-y {
+    overflow-y: scroll;
+}
+
+/*
+scrollbar newer browsers
+*/
+::-webkit-scrollbar {
+    -webkit-appearance: none;
+    width: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, .5);
+    -webkit-box-shadow: 0 0 1px rgba(255, 255, 255, .5);
+    box-shadow: 0 0 1px rgba(255, 255, 255, .5);
+}
+
+.nav-menu-local {
+    height: var(--nav-menu-local-height);
+}
+
+
+/* nav bar menu related */
+
+/*
+default responsive menu styling 2026 msc
+
+see styles.css for variables
+
+*/
+
+header {
+    // padding: 2px;  // removing may cause a smooth colour break when mobile menu slides and logo centering
+    background: var(--nav-bg-default, white);
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+.logo {
+    width: 90px;
+    height: var(--nav-menu-height);
+}
+
+.logo:hover {
+    cursor: pointer;
+}
+
+/*
+some android phones do not have font for hamburger and put in x as placeholder
+*/
+/*
+.hamburger {
+ display: inline-block;
+ }
+
+.hamburger span {
+  display: block;
+  width: 33px;
+  height: 4px;
+  margin-bottom: 5px;
+  position: relative;
+  
+  background: #cdcdcd;
+  border-radius: 3px;
+  
+  z-index: 1;
+}
+*/
+
+.desktop_menu {
+    // margin-top: 4px;
+    z-index: 999; // > 999 may cause issues with angular mat-menu items being on top of the men
+    background: var(--nav-bg-default, white);
+}
+
+   /* 20260830 the blur works on desktop and reset for burger, if may not happen once set resizing
+     mobile_menu is injected dynamically wnen needed BUT not removed */
+     
+.desktop_menu.mobile_menu { // when the small buger menu is displayed
+   /* background: var(--nav-bg-default, white);   */
+
+   .loginBlur {
+    opacity: 1;
+}
+} 
+ 
+.desktop_menu ul {
+    padding: 0;
+    margin: 0;
+}
+
+.desktop_menu ul li,
+.desktop_menu ul li a,
+.desktop_menu ul li button {
+    list-style-type: none;
+    color: var(--nav-menu-item-color, black) !important;
+    display: inline-block;
+    font-size: var(--nav-menu-font-size, 1rem);
+    margin-left: 5px;
+    /* spacing between menu items on the horizontal */
+    margin-right: 5px;
+    padding: 4px 4px;
+     transition: var(--menu-item-hover-transition, .8s);
+}
+
+.desktop_menu ul li:hover {
+    font-size: var(--nav-menu-font-size, 1rem);
+    //font-weight: bold;
+    cursor: pointer;
+    color: var(--nav-menu-item-color-hover, red) !important;
+    background: var(--nav-menu-item-bg-color-hover, yellow) !important;
+    border-radius: 4px;
+   
+}
+
+.menu-icon {
+    display: none;
+}
+
+.nav-menu-height {
+    height: var(--nav-menu-height, 36px)
+}
+
+/*
+MOBILE SETUP FOR NAVIGATION
+
+It is the burger menu, unless modified below the width shown here
+
+  xs: 0,  sm: 576px, md: 768px,  lg: 992px, xl: 1200px, xxl: 1400px, xxxl: 2560px  
+*/
+//@media screen and (max-width: 576px) { // sm
+@media screen and (max-width: 768px) {
+    // md
+
+
+    .desktop_menu {
+        position: fixed !important;
+        width: var(--mobile-menu-width);
+        right: calc(0px - var(--mobile-menu-width)); // negative sign here to hide offscreen
+        transition: var(--menu-transition);
+        top: var(--mobile-menu-top); // changing effects where floating menu for mobile appear flush to navbar (or not)
+        background: var(--nav-bg-default, white);
+
+        height: 100% !important;
+    }
+
+    .desktop_menu ul li {
+        display: block;
+        text-align: left;
+        margin: 0;
+        padding: 8px 0 8px 16px;
+        border-bottom: 1px solid grey;
+    }
+
+    .menu-icon {
+        display: block;
+        color: black;
+        font-size: 24px;
+        padding-top: 2px;
+    }
+
+    .mobile_menu {
+        right: 0;
+        transition: var(--menu-transition);
+    }
+
+    .bg-default {
+        background: var(--bg-default)
+    }
+
+    // issue with local navbar mostly not appearing on small devices
+    // possibly also related to sidemenus intially open and there vh100 but now dvh-100
+    /*
+        host: {
+      class:'d-flex flex-column overflow-hidden h-100'
+  },
+
+   nav.nav-menu-local.navbar  {
+   // position: fixed;
+    margin-top: 0; // var(--nav-menu-height,36px);
+    background-color: red;
+
+ }
+
+ */
+
+
+
+}
+
+// @media screen
+
+
+.hg-view-container {
+    /*  global to all components in router-outlet
+      use local component .scss if need to be unique to that component
+  */
+
+    nav {
+        // padding: 1rem;
+        font-size: var(--mat-sys-body-medium);
+        color: var(--mat-sys-primary);
+        //  background-color: var(--mat-sys-primary-container);
+        background: var(--nav-bg-default, white);
+        margin-left: 0 !important;
+    }
+
+    nav ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+    }
+
+    nav ul li {
+        margin-right: 10px;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        padding: 4px 4px;
+        display: block;
+        //   cursor: pointer;
+    }
+
+    /* ul li a || ul button are acting as buttons in the nav and side menus 
+    */
+    nav.nav-menu-local li:hover,
+    nav ul button:hover,
+    nav ul li a:hover {
+        color: var(--mat-sys-primary);
+        background-color: var(--mat-sys-surface);
+        border-radius: 4px;
+        transition: var(--menu-item-hover-transition, 0.8s);
+        cursor: pointer;
+        // padding: 4px;
+    }
+
+}
+
+// .hg-view-container 
+
+mat-form-field:hover {
+    background-color: antiquewhite;
+    // need to allow for the border jump
+    //   border-style: dotted;
+    //  border-color: #e0564f;
+}
+
+.hidden {
+    display: none !important;
+}
+ 
+/* responsive header/navbar */
+/*           >       >           >          >           >            > 
+  xs: 0,  sm: 576px, md: 768px,  lg: 992px, xl: 1200px, xxl: 1400px, xxxl: 2560px  
+*/
+/*
+@media screen and (max-width:576px) {
+
+    // responsible for the small device toggle for menu and X  to close responsive app menu
+    header:has(#toggle:checked) #navigation {
+        height: var(--menu-height, 5rem);
+    }
+
+    header:has(#toggle:checked) #menu-icon {
+        display: none;
+        height: 0px;
+        visibility: hidden;
+    }
+
+    header:has(#toggle:checked) #close-icon {
+        display: inline-block;
+        visibility: visible;
+    }
+
+    .sm\:overflow-auto {
+        overflow: auto;
+    }
+
+    .sm\:flex-row {
+        flex-direction: row;
+    }
+
+}
+
+*/
+/*
+
+originally status nav content
+
+*/
+
+/* the container for the sidebars and the centre content */
+
+
+
+// unicode arrows
+
+.bg-magenta {
+    background-color: magenta;
+}
+
+.msn-button-bar {
+    display: flex;
+    justify-content: space-between;
+}
+
+.msn-side-default {
+    background-color: var(--msn-bg-color, white) !important;
+    width: var(--msn-sidebar-width, 120px) !important;
+    transition: var(--default-transition, ease-in-out 0.8s)
+}
+
+// buttons that float to allow the side menus to be shown on smaller devices
+.msn-btn-default {
+    //  position: absolute;
+    //  top:-10px;
+    z-index: var(--msn-btn-z-index, 4); // .mat-drawer-backdrop is 3, so this allows both sides in play
+    background-color: var(--msn-btn-bg-color, red);
+    transition: var(--msn-btn-transition, ease-in-out 0.8s);
+    position: fixed; // ensure the button stays in place when scrolling
+
+    top: 90px; // move down below event combo and some secure page feedback
+}
+
+.navbar2fixed {
+    top: 36px;
+    position: fixed;
+    z-index: var(--msn-btn-z-index, 4);
+}
+
+.event-preview button,
+.msn-side-default button {
+    background-color: var(--msn-btn-bg-color, red);
+    border-color: var(--msn-btn-border-color, green);
+    color: var(--msn-btn-color, red);
+    width: 90%;
+    margin-top: 2px;
+    //  min-height: 30px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.msn-btn-default:hover {
+    background-color: var(--msn-btn-bg-hover, aquamarine);
+}
+
+.msn-drawer-btn1 {
+    // button to close a pulled in side drawer 
+    // left side
+
+    left: 0;
+    margin-left: 4px; // to hide imprint behind when menu displayed
+    padding-left: 3px;
+    padding-right: 5px;
+    border-top-right-radius: var(--msn-btn-rounding, 10px);
+    border-bottom-right-radius: var(--msn-btn-rounding, 10px);
+    border-left: 0;
+}
+
+.msn-drawer-btn2 {
+    // button to close a pulled in side drawer 
+    // right side
+
+    right: 0;
+    margin-right: 4px; // to hide imprint behind when menu displayed
+    padding-left: 5px;
+    padding-right: 3px;
+    border-top-left-radius: var(--msn-btn-rounding, 10px);
+    border-bottom-left-radius: var(--msn-btn-rounding, 10px);
+    border-right: 0;
+}
+
+.msn-drawer-btn1:hover {
+    // may not be relevant for smaller devices when visible as may not use hover
+    padding-left: var(--msn-btn-hover-padding, 10px);
+}
+
+.msn-drawer-btn2:hover {
+    padding-right: var(--msn-btn-hover-padding, 10px);
+}
+
+/* main scrollable content */
+.msc {
+    padding-top: 0;
+    padding-left: var(--msc-padding, 8px);
+    padding-right: var(--msc-padding, 8px);
+    padding-bottom: var(--msc-padding, 8px);
+    background-color: var(--msc-bg-color, red);
+}
+
+
+.msn-btn-close-left {
+    // small hint button when side drawer is hidden
+    float: right;
+    top: 0;
+    margin-right: 8px;
+    border-top-left-radius: var(--msn-btn-rounding, 10px);
+    border-bottom-left-radius: var(--msn-btn-rounding, 10px);
+    //  width: 100px;
+}
+
+.msn-btn-close-right {
+    // small hint button when side drawer is hidden
+    float: left;
+    top: 0;
+    margin-left: 8px;
+    border-top-right-radius: var(--msn-btn-rounding, 10px);
+    border-bottom-right-radius: var(--msn-btn-rounding, 10px);
+
+}
+
+.msnside-links {
+    margin-top: 10px;
+}
+
+
+
+/////
+
+
+/*
+    Adhoc Questions etc
+ */
+
+.adhoc-container {
+    // cf 20251114 
+    border-style: dashed;
+    border-color: magenta;
+    border-width: 1px;
+    display: flex;
+    flex-direction: column;
+    transition: var(--default-transition, 0.8s);
+}
+
+.adhoc-container:hover {
+    // cf 20251114 
+    background-color: aquamarine;
+}
+
+.adhoc-input {
+    // cf 20251114 
+    display: flex !important;
+    flex-direction: row !important;
+}
+
+.adhoc-label {
+    // cf 20251114 
+    display: flex !important;
+    flex-direction: row !important;
+    margin-top: auto !important;
+}
+
+
+/*  
+for dialogs 
+*/
+
+.dialogHeader {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700 !important;
+    padding-top: 4px;
+    padding-right: 6px;
+    padding-left: 6px;
+    padding-bottom: 2px;
+    // background-color: red;
+}
+
+/////////////////////////////////////////////////////////////////////////////
+// new 2026 related
+
+nav .nav-menu-local {
+    // per view navbar
+    background: var(--nav-bg-default, white);
+}
+
+.loginBlur {
+    opacity: .075;
+}
+
+.loginBlur:hover {
+    opacity: .5;
+    background-color: red;
+}
+
+
+ 
+.nav2026 {
+    list-style-position: inside;
+    border: 1px solid var(--msn-default-border-color, black);
+
+    transition: var(--menu-item-hover-transition, 0.8s);
+    min-width: 60px;
+    text-align: center;
+    border-radius: 4px; // -- system default is 4
+}
+
+button {
+    border-radius: 4px; // -- system default is 4
+}
+
+ul.navbar-nav.nav2 button {
+    color: green;
+    width: 60px;
+    margin-left: 3px;
+    margin-right: 3px;
+    border-color: var(--msn-default-border-color, black);
+    height: var(--msn-btnxs-height, 22px);
+    font-size: 0.675rem;
+}
+
+a.btn.btn-sm.btn2026.btn-xs2.disabled:hover {
+    cursor: not-allowed !important;
+}
+
+button.btn.btn-sm.btn2026.refresh:disabled {
+    // blur disabled refresh
+    opacity: 0.4 !important;
+}
+
+// styling for most buttons, including side bars
+//li.nav-item.nav2026, 
+div.as-menu-button.rounded,
+a.btn.btn2026.btn-xs2,
+button.btn.btn2026 {
+    border-color: var(--msn-default-border-color, black);
+    transition: var(--menu-item-hover-transition, 0.8s);
+    padding: 0; // 20260116 made buttons height smaller
+    padding-left: 3px;
+    padding-right: 3px;
+    // color: var(red, red);
+}
+
+a.btn.btn2026.btn-xs2,
+button.btn2026.btn-xs0 {
+    // btn-xs0 is small
+    height: var(--msn-btn-height, 26px);
+    margin: 0;
+    margin-left: 2px;
+    padding: 2px !important;
+}
+
+a.btn.btn2026.btn-xs2,
+li.nav-item.nav2026,
+button.btn.btn2026.btn-xs2 {
+    font-size: .675rem;
+    padding: 0 .5rem;
+    height: var(--msn-btnxs2-height, 22px);
+    padding-left: 3px;
+    padding-right: 3px;
+}
+
+div .status00.cmsSF:hover,
+ul.navbar-nav.nav2 button:hover,
+a.btn.btn2026.btn-xs2:hover,
+li.nav-item.nav2026:hover,
+button.btn.btn2026:hover {
+    border-color: magenta;
+    background-color: antiquewhite;
+    color: green;
+}
+
+
+.mat-mdc-menu-panel .mat-mdc-menu-content {
+
+    // mat menu panels alternating colors
+    .mat-mdc-menu-item-text {
+        font-size: 12px;
+    }
+
+    // alternate mat-menu item colours for contrat
+
+    button:nth-child(odd) {
+        background-color: rgb(212, 211, 211);
+    }
+
+    button:nth-child(even) {
+        background-color: rgb(232, 230, 230);
+        ;
+    }
+
+}
+
+// // mat menu panels alternating colors
+
+
+
+// buttons for x delete
+
+x-delete {
+    background-color: red;
+    transition: var(--menu-item-hover-transition, 0.8s);
+}
+
+x-delete {
+    background-color: yellow;
+
+}
+
+// icon sizes
+
+.icon-text {
+    display: flex;
+    align-items: center;
+}
+
+
+/* technical debit make this a class and apply every where */
+.HFItemEditBtn>mat-icon,
+.ckeEditBtn>mat-icon,
+.ebtEditBtn>mat-icon,
+.mostrecent mat-icon,
+crfield-box mat-icon,
+mat-icon.small {
+    height: 12px !important;
+    width: 12px !important;
+    font-size: 14px !important;
+}
+
+mat-icon.medium {
+    // used in report viewer etc
+    height: 16px;
+    width: 16px;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+
+.iconsmall {
+    transform: scale(.4);
+}
+
+
+button.btn.btn2026 mat-icon.material-icons,
+mat-icon.smallicon {
+    // used in report viewer etc
+    height: 12px !important;
+    width: 12px !important;
+    font-size: 12px !important;
+}
+
+button .mat-icon.material-icons.small {
+    height: 12px !important;
+    width: 12px !important;
+    overflow: hidden !important;
+}
+
+
+
+.fieldIcon mat-icon {
+    height: 10px;
+    width: 10px;
+    font-size: 10px;
+}
+
+.HFItemEditBtn,
+.ebtEditBtn,
+.ckeEditBtn {
+    position: absolute;
+    /* */
+    right: 0;
+    background: rgba(0, 0, 0, .1);
+    /* let see what is behind this floating over button */
+    padding: 0 .5rem;
+    font-size: .675rem;
+    line-height: 1.25;
+    border-radius: .2rem;
+    /* top / bottom set by button usage */
+}
+
+/*
+.HighlightEditBtns:hover button.btn {
+  // background: rgba(243, 124, 124, 0.1);  
+  background-image: linear-gradient(to right, red, yellow);
+}
+
+.HighlightEditBtns button.btn:hover {
+  z-index: 2001;
+  background: whitesmoke;
+}
+    */
+
+
+
+
+mat-expansion-panel-content {
+    margin-top: 30px !important;
+}
+
+.appBrandName {
+    margin-right: 30px;
+}
+
+$hg-app-h-height: 36px;
+
+/*or .navbar */
+// NOT USED YET
+.hg-logo {
+    height: $hg-app-h-height;
+    border-radius: 8px;
+}
+
+:root {
+    --global-navbar: 36px;
+    --section-navbar: 36px;
+    --total-nav: calc(var(--global-navbar) + var(--section-navbar));
+}
+
+.section-navbar2 {
+    position: sticky;
+    top: var(--global-navbar);
+    height: var(--section-navbar);
+    z-index: 900;
+    // min-height:0;
+}
+
+.cms-sidenav-container {
+    // cf console.log('2026 cms navbar2 hack, jump up') all related
+    height: 100vh;
+    //   padding-top: var(--total-nav);
+    //  margin-top: calc(-1 * var(--global-navbar)); // -1
+}
+
+/* Scroll owner */
+.cms-scroll-container {
+    // height: calc(100vh - var(--total-nav));
+    overflow-y: auto;
+}
+
+mat-expansion-panel {
+    scroll-margin-top: var(--total-nav);
+}
+
+.mh-0,
+.mh0 {
+    min-height: 0 !important;
+}
+
+.app-header {
+    height: 36px;
+    flex: 0 0 36px;
+}
+
+.page-layout {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    /* CRITICAL */
+    overflow: hidden;
+    /* CRITICAL */
+}
+
+// 20260110
+.responsive-preview-dialog {
+    background-color: yellow;
+    container-type: inline-size;
+    container-name: dialog;
+    padding: 0;
+}
+
+/*
+.mat-sidenav { 
+  //  transition: none;
+ // transition: background 3.2s ease-in-out;
+ } // this might fix the cms sidebar issue but removes time transition
+  */
+
+/* 20260902 prevent the annoying animation sidebar slide in diagonal */
+/* 1. Kills the sliding animation of the sidebar drawer panel itself */
+.mat-drawer, 
+.mat-sidenav {
+  transform: none !important;
+  transition: none !important;
+}
+
+/* 2. Kills the delayed "pushing" or layout recalculation of the main content area */
+.mat-drawer-container,
+.mat-drawer-content,
+.mat-sidenav-container,
+.mat-sidenav-content {
+  transition: none !important;
+ // margin-left: 0 !important; /* Forces layout to match the side orientation instantly */
+}
+
+/* 3. Targets Angular Material's internal transition utility wrapper */
+.mat-drawer-transition .mat-drawer-content {
+  transition-duration: 0s !important;
+}
+
+
+
+.btn.btn-detail-group:hover {
+    background: lightgrey;
+    color: black;
+}
+
+.tab-group-2026 .mat-mdc-tab {
+    // . mat-tab-label
+    color: white;
+    min-width: 25px !important;
+    padding: 2px;
+
+    padding-right: 20px;
+
+    // font-weight: 700;
+    height: var(--mtg-font-size, 28px);
+    border-radius: 4px;
+    transition: var(--menu-item-hover-transition, 0.8s);
+    background-color: var(--mtg-bg-color, white);
+}
+
+mat-accordion .accordion-info .mat-expansion-panel-header {
+    background: var(--accordion-info-bg-color, yellow) !important;
+}
+
+mat-accordion .accordion-info .mat-expansion-panel-header:hover {
+    background: var(--accordion-info-bg-color-hover, green) !important;
+}
+
+.overlay-container .toast-container .ngx-toastr {
+    width: 420px !important; // 300px; <--- this one I'd like to override
+    z-index: 9090 !important;
+ //   --bs-toast-zindex: 9090 !important;
+  // leaving out allows mutiple to form a column  position: fixed !important;
+}
+
+#toast-container {
+
+    z-index: 2147483647 !important; // ensures it's above modals
+ //   --bs-toast-zindex: 9090 !important;
+    position: fixed !important;
+    top: 20px !important;
+    right: 20px !important;
+    display: block !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+.toast {
+    opacity: 1 !important;
+    display: block !important;
+}
+
+
+.mtg-preview-min-height {
+    min-height: 92px; // to minimise tab flicker due different sizes, will occur
+}
+
+
+.mtg-preview-min-height-ebt {
+    min-height: 267px; // to minimise tab flicker due different sizes, will occur
+}
+
+#resultsTable thead th {
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 1;
+}
+
+
+
+//     ++++++++++++  tests.html              +++++++++++++++++
+// possible not needed
+
+.container {
+    container-name: card;
+    container-type: inline-size;
+
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 1;
+    margin-bottom: 20px;
+    margin-right: 10px;
+}
+
+.card__image {
+    width: 100px;
+    height: 100px;
+    background-color: aliceblue;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.card__text {
+    padding: 10px;
+}
+
+
+@container card (min-width: 520px) {
+    .card {
+        flex-direction: row;
+    }
+}
+
+@container card (max-width: 520px) {
+    .card__image {
+        width: auto;
+    }
+}
+
+
+// 20260912 to prevent filters above grid wrapping long text for choices
+
+/* Force the dropdown option text onto one row with an ellipsis */
+.mat-mdc-option .mdc-list-item__primary-text {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+
+#reportData td,
+.td_no_wrap {
+      //  table-layout: auto;
+    white-space: nowrap;
+}
+
+.uploadfilecontainer {
+  background-repeat: no-repeat;
+  background-size: 100px;
+  background-position: center;
+ // height: 200px;
+ // height: 25%;
+  width: 80%;
+  margin: 20px auto;
+  border: 2px dashed #1c8adb;
+  border-radius: 10px;
+}
+
+.uploadfilecontainer:hover {
+  cursor: pointer;
+  background-color: #9ecbec !important;
+  opacity: 0.8;
+}
+
+.orgLabelLine {
+    background-color: lightgrey;
+}
+
+.org-overlay-element-class {
+  position: absolute;   /* CRUCIAL: Calculates positions local to the .relative-wrapper */
+  z-index: 100;         /* Places the layer visually stacked on top */
+ // pointer-events: none; /* Allows pointer clicks to pass straight down to target */
+  background-color: lightgray; //rgba(52, 152, 219, 0.4); /* Transparent overlay indicator */
+}
+
+.t3-section-badge {
+  border: 1px solid #6c757d; /* border border-1 border-secondary */
+  border-radius: 0.375rem;     /* rounded (Bootstrap 5 default) */
+  padding-left: 0.25rem;     /* px-1 (left) */
+  padding-right: 0.25rem;    /* px-1 (right) */
+  
+  /* h6 styles */
+  font-size: 1rem;           
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}

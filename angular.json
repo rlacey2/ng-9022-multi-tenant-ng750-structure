@@ -42,7 +42,8 @@
               "node_modules/bootstrap/dist/js/bootstrap.min.js"
             ],
             "styles": [
-              "./src/styles.scss",
+              "./src/styles/styles.scss",
+              "./src/styles/styles2026.scss",
               "./node_modules/bootstrap/dist/css/bootstrap.min.css"
         
             ],
