@@ -4,3 +4,55 @@
   border-radius: 4px;
   background-color: #fafafa;
 }
+
+
+
+
+a.btn.btn-sm.btn2026.btn-xs2.disabled:hover {
+    cursor: not-allowed !important;
+}
+
+button.btn.btn-sm.btn2026.refresh:disabled {
+    // blur disabled refresh
+    opacity: 0.4 !important;
+}
+
+// styling for most buttons, including side bars
+//li.nav-item.nav2026, 
+div.as-menu-button.rounded,
+a.btn.btn2026.btn-xs2,
+button.btn.btn2026 {
+    border-color: var(--msn-default-border-color, black);
+    transition: var(--menu-item-hover-transition, 0.8s);
+    padding: 0; // 20260116 made buttons height smaller
+    padding-left: 3px;
+    padding-right: 3px;
+    // color: var(red, red);
+}
+
+a.btn.btn2026.btn-xs2,
+button.btn2026.btn-xs0 {
+    // btn-xs0 is small
+    height: var(--msn-btn-height, 26px);
+    margin: 0;
+    margin-left: 2px;
+    padding: 2px !important;
+}
+
+a.btn.btn2026.btn-xs2,
+li.nav-item.nav2026,
+button.btn.btn2026.btn-xs2 {
+    font-size: .675rem;
+    padding: 0 .5rem;
+    height: var(--msn-btnxs2-height, 22px);
+    padding-left: 3px;
+    padding-right: 3px;
+}
+
+button.btn.btn2026 mat-icon.material-icons,
+mat-icon.smallicon {
+    // used in report viewer etc
+    height: 12px !important;
+    width: 12px !important;
+    font-size: 12px !important;
+}

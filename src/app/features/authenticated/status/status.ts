@@ -10,7 +10,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { DOCUMENT, DatePipe } from '@angular/common';
+import { CommonModule, DOCUMENT, DatePipe } from '@angular/common';
 import { rxResource, takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { MatIcon } from '@angular/material/icon';
@@ -44,20 +44,23 @@ const STICKY_NAV_OFFSET = 72; // sticky nav height * 2
 
 @Component({
   selector: 'status',
-  // NB these classes maintain responsive scrolling
-  host: { class: 'd-flex flex-column overflow-hidden h-100' },
+ 
   templateUrl: 'status.html',
+  styleUrls: ['status.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    CommonModule,  
+    WorkspaceViewComponent,
     MatIcon,
     DatePipe,
     MultipleClassesPipe,
     EventChartComponent,
-    WorkspaceViewComponent,
- //   PurgeListComponent
+  PurgeListComponent
 ],
 providers: [StatusService, ECSearchService, ECUtilityService, ChartsService]
 })
+
+
 export class StatusComponent {
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);

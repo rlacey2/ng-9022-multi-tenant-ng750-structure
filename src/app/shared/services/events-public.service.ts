@@ -1,4 +1,4 @@
- // to check
+// to check
 /*
 
 SEARCHING RELATED ONLY OR SHOULD BE
@@ -9,12 +9,12 @@ may need to take into consideration promotion and ebt backdoors
 
 */
 
-import { Injectable , Service, inject, signal} from '@angular/core';
+import { Injectable, Service, inject, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { BehaviorSubject, of, throwError } from 'rxjs';
 import { map, catchError, take } from 'rxjs/operators';
 
- 
+
 import { AppInitService } from '../../core/auth/services/appinit/appinit.service';
 import { PublicAPIService } from '../../core/services/api/public/public-api.service';
 import { BLOCKING_FULL_SCREEN_DIALOG_OPTIONS } from '../constants/constants';
@@ -37,8 +37,8 @@ export class EventsPublicService {
   // ecListAvailableToPublic_Source$: BehaviorSubject<Object> = new BehaviorSubject({}); // need as array for display logic
   ecListAvailableToPublic$ = this.ecListAvailableToPublic_Source$.asObservable(); // hide behaviour features from client
 
- //   ecEnabledPublic_Source$: BehaviorSubject<boolean> = new BehaviorSubject(true); // assume enabled unless server sends false
-//  ecEnabledPublic$ = this.ecEnabledPublic_Source$.asObservable();
+  //   ecEnabledPublic_Source$: BehaviorSubject<boolean> = new BehaviorSubject(true); // assume enabled unless server sends false
+  //  ecEnabledPublic$ = this.ecEnabledPublic_Source$.asObservable();
 
   readonly ecEnabledPublic = signal(true);
   readonly eventsEnabledToPublic = signal(true); // assume enabled unless server sends false
@@ -51,19 +51,21 @@ export class EventsPublicService {
   private singletonGuard = inject(EventsPublicService, { skipSelf: true, optional: true, });
 
 
-    private appInit = inject(AppInitService)
-    private publicAPIService = inject(PublicAPIService)
-    private matDialog =inject(MatDialog)
-     private tenantService: any = inject(TenantService)
 
+  private publicAPIService = inject(PublicAPIService)
+  private matDialog = inject(MatDialog)
+  private tenantService: any = inject(TenantService)
+
+  cId
 
   constructor(
- 
+
   ) {
     if (this.singletonGuard) {
       throw new Error('EventsPublicService is already loaded')
     }
 
+    this.cId = this.tenantService.cId()
   }
 
   loadEventById(options: any) {
@@ -75,63 +77,62 @@ export class EventsPublicService {
     return this.publicAPIService.getEventById(options)
 
   }
- 
-    // 20220509 this is new to see if the public events/training view is enabled
-    // this is the global admin related flag
-checkEventsEnabled(): void {
-  this.publicAPIService
-    .getEventsEnabled({ filter: { cId: this.appInit.cId } }) // no version on t99 table
-    .pipe(take(1))
-    .subscribe({
-      next: (result: any) => {
-        try {
-          const raw = result?.json_value;
-          // Safely handle both JSON strings and pre-parsed objects
-          const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
 
-          // Always enabled unless explicitly false
-          this.eventsEnabledToPublic.set(parsed?.enabled !== false);
-        } catch {
+  // 20220509 this is new to see if the public events/training view is enabled
+  // this is the global admin related flag
+  checkEventsEnabled(): void {
+    console.log('checkEventsEnabled')
+    this.publicAPIService
+      .getEventsEnabled({ filter: { cId: this.cId } }) // no version on t99 table
+      .pipe(take(1))
+      .subscribe({
+        next: (result: any) => {
+          try {
+            const raw = result?.json_value;
+            // Safely handle both JSON strings and pre-parsed objects
+            const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+
+            // Always enabled unless explicitly false
+            this.eventsEnabledToPublic.set(parsed?.enabled !== false);
+          } catch {
+            this.eventsEnabledToPublic.set(true);
+          }
+        },
+        error: (e) => {
+          console.error(e);
           this.eventsEnabledToPublic.set(true);
-        }
-      },
-      error: (e) => {
-        console.error(e);
-        this.eventsEnabledToPublic.set(true);
-      },
-    });
-}
+        },
+      });
+  }
 
   loadEvents(filters: any) {
     // there are two api calls here, the second one returns an array of events, that are filter relevant and may be empty
     // sets global variable on availabilty of training events
     // AND returns an observable that yields the array of public events
     // from the server   : Observable<any>
-     console.log('loadEvents()');
+    console.log('loadEvents()');
     this.isLoading$.next(true);
 
 
-this.checkEventsEnabled()
-
-
+    this.checkEventsEnabled()
  
-
 
     /*
         console.log('filterObj 20230520 NB for loads')
-       let filterObj = {filter : { ...iFilters, ... { cId: this.appInit.cId } }}
+       let filterObj = {filter : { ...iFilters, ... { cId: this.cId } }}
     */
 
     // do not confuse appInit.appConfig['versiondb'] which is a db row filter to appInit.appConfig['version'] from package.json
     let versiondb = this.tenantService.versiondb() // 20220528 to ignore v1 ng1 events
-    const filterBody = { filter: { cId: this.appInit.cId, versiondb: versiondb, ...filters } };
+    const filterBody = { filter: { cId: this.cId, versiondb: versiondb, ...filters } };
+
   
     // these are the events, if any that are availiable
     const events$ = this.publicAPIService.getEvents(filterBody) // calls a post.
       .pipe(
         map((dataFromApi: any) => {
-        //  console.log('events load success');
-      //    console.log(dataFromApi.records)
+          //  console.log('events load success');
+          //    console.log(dataFromApi.records)
           this.ecMap = this.arrayToObject(dataFromApi.records, 'eventId'); // allows access via eventId
           //   console.log('ecMap ', this.ecMap);
           this.ecListLength = dataFromApi.records.length;
@@ -151,8 +152,8 @@ this.checkEventsEnabled()
           this.isLoading$.next(false);
           this.ecListAvailableToPublic_Source$.next([]);
 
-           return of(null); // ✅ DO NOT rethrow
-         // return throwError(() => 'Error getting event data these filters')
+          return of(null); // ✅ DO NOT rethrow
+          // return throwError(() => 'Error getting event data these filters')
         }) // used by a resolver
         //  catchError((err) => throwError('Error getting events') // used by a resolver
       );

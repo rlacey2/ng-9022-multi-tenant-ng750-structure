@@ -40,10 +40,10 @@ export class TenantService {
   readonly cId = this._cId.asReadonly();
 
   private readonly _version = signal<string>('');  //  
-  readonly version = this._cId.asReadonly();
+  readonly version = this._version.asReadonly();
 
   private readonly _versiondb = signal<string>('');  //  
-  readonly versiondb = this._cId.asReadonly();
+  readonly versiondb = this._versiondb.asReadonly();
 
 
   private readonly _isLiveSystem = signal<boolean>(false);
@@ -177,9 +177,9 @@ export class TenantService {
 
     console.log('setting tenant')
     this._cId.set(cId)
-     this._version.set( tenant?.['version'] ?? ''  )
+     this._version.set( tenant?.['version'] ?? '0.0.0'  ) // of the package
 
-      this._versiondb.set( tenant?.['versiondb'] ?? ''  )
+      this._versiondb.set( tenant?.['versiondb'] ?? 'ng750'  ) // of the db
  
  
     console.log('check this is set on login')

@@ -3,14 +3,12 @@
  <!-- NOT USED HERE Column 1: Left Workspace Activities Sidebar -->
  <!-- NOT USED HERE Column 3: Right Workspace Inspector Sidebar -->
 
-
-
-
+ 
   <!-- Column 2: REPLACING THE ENTIRE [main-content] ELEMENT HOOK FOR STICKY INSIDE-COLUMN RETENTION -->
   <!-- ❌ h-100 cuts the parent container short, causing sticky items to push off at the bottom -->
   <!-- ✅ min-h-100 lets the parent grow with the content so sticky items stay locked all the way to the bottom -->
 
-  <div main-content class="w-100 min-h-100 position-relative">
+  <div main-content class="w-100 min-h-100 position-relative px-3">
 
     <!-- 🛑 SOLID STICKY CONTAINER: Encapsulates Level 3 & 4 inside the scroll zone -->
     <div class="sticky-top w-100 border-bottom pt-2 pb-1"
@@ -31,7 +29,7 @@
     <!-- THE ACTUAL CONTENT PANELS IN THE TIMELINE FLOW -->
             
 
-                        @let server = serverStatus();
+                        @let server = serverStatus(); <!-- unpack the signals, so () not-->
                         @let shown = filteredEvents();
 
                         @if (server.error) {
@@ -221,8 +219,8 @@ FIX CHARTS
 
                         <!-- archived data awaiting a final purge; loads itself, so there may be a jump -->
                         <div style="min-height: 28px;">
-                            <!-- <purgelist /> -->
-                             FIX PURGE LIST YESTERDAY
+                              <purgelist />  
+                     
                             
                         </div>
 
@@ -261,93 +259,6 @@ FIX CHARTS
              
 
 
-
-      @if(1) {
-      <div>
-        <article aria-label="headings">
-     
-          <p>This is a test paragraph.</p>
-          <h3>This is 3rd level heading</h3>
-          <p>This is a test paragraph.</p>
-          <h4>This is 4th level heading</h4>
-          <p>This is a test paragraph.</p>
-          <h5>This is 5th level heading</h5>
-          <p>This is a test paragraph.</p>
-          <h6>This is 6th level heading</h6>
-          <p>This is a test paragraph.</p>
-        </article>
-        <article aria-label="headings">
-          <h1>This is 1st level heading</h1>
-          <p>This is a test paragraph.</p>
-          <h2>This is 2nd level heading</h2>
-          <p>This is a test paragraph.</p>
-          <h3>This is 3rd level heading</h3>
-          <p>This is a test paragraph.</p>
-          <h4>This is 4th level heading</h4>
-          <p>This is a test paragraph.</p>
-          <h5>This is 5th level heading</h5>
-          <p>This is a test paragraph.</p>
-          <h6>This is 6th level heading</h6>
-          <p>This is a test paragraph.</p>
-        </article>
-        <article aria-label="headings">
-          <h1>This is 1st level heading</h1>
-          <p>This is a test paragraph.</p>
-          <h2>This is 2nd level heading</h2>
-          <p>This is a test paragraph.</p>
-          <h3>This is 3rd level heading</h3>
-          <p>This is a test paragraph.</p>
-          <h4>This is 4th level heading</h4>
-          <p>This is a test paragraph.</p>
-          <h5>This is 5th level heading</h5>
-          <p>This is a test paragraph.</p>
-          <h6>This is 6th level heading</h6>
-          <p>This is a test paragraph.</p>
-        </article>
-        <article aria-label="headings">
-          <h1>This is 1st level heading</h1>
-          <p>This is a test paragraph.</p>
-          <h2>This is 2nd level heading</h2>
-          <p>This is a test paragraph.</p>
-          <h3>This is 3rd level heading</h3>
-          <p>This is a test paragraph.</p>
-          <h4>This is 4th level heading</h4>
-          <p>This is a test paragraph.</p>
-          <h5>This is 5th level heading</h5>
-          <p>This is a test paragraph.</p>
-          <h6>This is 6th level heading</h6>
-          <p>This is a test paragraph.</p>
-        </article>
-        <article aria-label="headings">
-          <h1>This is 1st level heading</h1>
-          <p>This is a test paragraph.</p>
-          <h2>This is 2nd level heading</h2>
-          <p>This is a test paragraph.</p>
-          <h3>This is 3rd level heading</h3>
-          <p>This is a test paragraph.</p>
-          <h4>This is 4th level heading</h4>
-          <p>This is a test paragraph.</p>
-          <h5>This is 5th level heading</h5>
-          <p>This is a test paragraph.</p>
-          <h6>This is 6th level heading</h6>
-          <p>This is a test paragraph.</p>
-        </article>
-        <article aria-label="headings">
-          <h1>This is 1st level heading</h1>
-          <p>This is a test paragraph.</p>
-          <h2>This is 2nd level heading</h2>
-          <p>This is a test paragraph.</p>
-          <h3>This is 3rd level heading</h3>
-          <p>This is a test paragraph.</p>
-          <h4>This is 4th level heading</h4>
-          <p>This is a test paragraph.</p>
-          <h5>This is 5th level heading</h5>
-          <p>This is a test paragraph.</p>
-          <h6>This is 6th level heading</h6>
-          <p>This is a test paragraph.</p>
-        </article>
-      </div>
-      }
 
 
 
