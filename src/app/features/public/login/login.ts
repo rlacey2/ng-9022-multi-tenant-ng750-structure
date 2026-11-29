@@ -45,8 +45,8 @@ export class LoginComponent {
   onSubmit(event: Event) {
     event.preventDefault();
     submit(this.loginForm, async () => {
-      console.log('Submitting:', this.loginModel());
-       await this.authService.login(this.loginModel());
+       this.authService.login(this.loginModel());
+
     });
   }
 }

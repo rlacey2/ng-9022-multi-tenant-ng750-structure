@@ -53,16 +53,18 @@ export function TokenInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn)
 export function TokenInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn) {
   // insert the accessToken for the secure routes
   // Inject the current `AuthService` and use it to get an authentication accessToken
-  let authToken = inject(AuthService).getAccessToken(); // accessToken
+  // it will be silently refreshed on an initial 418 code if the current accessToken is out of date
+    // Skip for auth requests or if no token exists
+  if (req.url.includes('/api/v3')) { // add the accessToken for secure routes
+  let authToken = inject(AuthService).getAccessToken(); // accessToken, can be '' or expired etc
  // console.log('TokenInterceptor')
   //console.log('changed the logic here with the ifS')
   // console.log(authToken)
   // Clone the request to add the authentication header.
   // console.log('url: ' + req.url)
 
-  // Skip for auth requests or if no token exists
-  if (req.url.includes('/api/v3')) { // add the accessToken for secure routes
-console.log('adding accessToken')
+
+//console.log('adding accessToken')
     const newReq = req.clone({
       // headers: req.headers.set('X-Access-Token', authToken), // 2025629 real grief cf server cors exposedHeaders
       // 20250630 https://stackoverflow.com/questions/69494662/x-auth-token-vs-x-access-token-vs-authorization-in-jwt

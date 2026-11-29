@@ -6,6 +6,7 @@ import { catchError, delay, map, tap } from 'rxjs/operators';
 import { AuthResponse, UserProfile, LoginCredentials } from '../models/auth.models';
 import { TenantService } from '../../http/tenant.service';
 import { User } from '../../../shared/models/user';
+import { PublicAPIService } from '../../services/api/public/public-api.service';
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +15,7 @@ export class AuthService {
   private router = inject(Router);
   private ngZone = inject(NgZone);
   private readonly http = inject(HttpClient);
-
+  private publicAPIService = inject(PublicAPIService)
   private tenantService = inject(TenantService);
   // private publicAPIService = inject(PublicAPIService)
  
@@ -31,6 +32,7 @@ export class AuthService {
  // private tokenSignal = signal<string | null>(null);
 
 
+ 
 
   constructor() {
     console.log('tokenSignal ???????')
@@ -46,7 +48,7 @@ export class AuthService {
   }
 
   async login(credentials: LoginCredentials): Promise<Observable<AuthResponse>> {
-    console.log('login')
+ //   console.log('login')
 
     try {
       const response = await firstValueFrom(this.login2({ Username: credentials.email, password: credentials.password }));
@@ -88,7 +90,15 @@ export class AuthService {
   }
  
 
-  refreshAccessToken(): Observable<string | null> {
+// 20250830    
+  // sliently call a new server endpoint with the refreshToken to generate a new accessToken
+  refreshAccessToken() { // the refreshToken is a separate cookie 
+
+    return this.publicAPIService.refreshAccessToken()
+  }
+
+ 
+  zzzrefreshAccessToken(): Observable<string | null> {
 console.log('refreshToken   FIX THIS ')
 
     const currentRefresh = localStorage.getItem('refresh_token');
@@ -111,9 +121,9 @@ console.log('refreshToken   FIX THIS ')
     }
   }
 
-  logout(isCrossTabEviction = false): void {
+  logout(isCrossTabEviction = false): void { 
     // isCrossTabEviction === true means a sibling tab has timed out and will force this session to logout also
-    console.trace('LOGOUT CALLED, isCrossTabEviction:', isCrossTabEviction);
+ //   console.trace('LOGOUT CALLED, isCrossTabEviction:', isCrossTabEviction);
     this.accessToken = null;
     if (!isCrossTabEviction) {
       localStorage.removeItem('accessToken');
@@ -149,10 +159,11 @@ console.log('refreshToken   FIX THIS ')
    */
   private handleAuthentication(user: any): void {
 
-    console.log('handleAuthentication')
+ //   console.log('handleAuthentication')
 
       // console.log('LogInSuccess, localStorage used * 4, refactor?');
-    console.log(user);
+  //  console.log(user);
+    this.accessToken = user.token;
     localStorage.setItem('accessToken', user.token); // the refreshToken is a separate cookie
  //   localStorage.setItem('currentUser', user.email);
   
