@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ToastContainerComponent } from './core/services/notify/notification.container';
+ 
 
 @Component({
   selector: 'app-root',
@@ -10,6 +10,5 @@ import { ToastContainerComponent } from './core/services/notify/notification.con
 })
 export class AppComponent {
 
-
-  
+ 
 }

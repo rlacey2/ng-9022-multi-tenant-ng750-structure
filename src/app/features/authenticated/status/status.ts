@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { CommonModule, DOCUMENT, DatePipe } from '@angular/common';
 import { rxResource, takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { MatIcon } from '@angular/material/icon';
  
 import { debounceTime, distinctUntilChanged, filter, skip } from 'rxjs/operators';
@@ -55,7 +55,8 @@ const STICKY_NAV_OFFSET = 72; // sticky nav height * 2
     DatePipe,
     MultipleClassesPipe,
     EventChartComponent,
-  PurgeListComponent
+    RouterLink,
+    PurgeListComponent
 ],
 providers: [StatusService, ECSearchService, ECUtilityService, ChartsService]
 })
@@ -114,10 +115,12 @@ export class StatusComponent {
 
   // ---- filter -----------------------------------------------------------------
   protected readonly filterText = signal('');
+
   private readonly filterDebounced = toSignal(
     toObservable(this.filterText).pipe(debounceTime(200)),
     { initialValue: '' },
   );
+
   protected readonly filteredEvents = computed(() => {
     const needle = this.filterDebounced().toLowerCase();
     return this.events().filter((e) => `${e.eventId}${e.name}`.toLowerCase().includes(needle));

@@ -1,270 +1,283 @@
 <app-workspace-view pageTitle="Status">
 
- <!-- NOT USED HERE Column 1: Left Workspace Activities Sidebar -->
- <!-- NOT USED HERE Column 3: Right Workspace Inspector Sidebar -->
+    <!-- NOT USED HERE Column 1: Left Workspace Activities Sidebar -->
+    <!-- NOT USED HERE Column 3: Right Workspace Inspector Sidebar -->
 
- 
-  <!-- Column 2: REPLACING THE ENTIRE [main-content] ELEMENT HOOK FOR STICKY INSIDE-COLUMN RETENTION -->
-  <!-- ❌ h-100 cuts the parent container short, causing sticky items to push off at the bottom -->
-  <!-- ✅ min-h-100 lets the parent grow with the content so sticky items stay locked all the way to the bottom -->
 
-  <div main-content class="w-100 min-h-100 position-relative px-3">
+   <!-- component header actions -->
+    <nav header-actions class="nav-menu-local navbar navbar-expand rounded mx-1 flex-shrink-0 gap-1">
+     
+        <ul class="navbar-nav ms-auto m-5 gap-2">
+            <li class="nav-item nav2026" [routerLink]="['/events/training']">Events</li>
+            <li class="nav-item nav2026 d-none d-sm-block" (click)="toggleActivity()">Activity</li>
+            <li class="nav-item nav2026 d-none d-sm-block" (click)="hideCharts()">Charts</li>
+            <li class="nav-item nav2026" (click)="refresh()">Refresh</li>
+            <li class="nav-item nav2026" [routerLink]="['/secure/dbtasks']">Event List</li> <!-- DB Tasks:Event List -->
+        </ul>
 
-    <!-- 🛑 SOLID STICKY CONTAINER: Encapsulates Level 3 & 4 inside the scroll zone -->
-    <div class="sticky-top w-100 border-bottom pt-2 pb-1"
-      style="z-index: 1020; top: 0; background-color: #ffffff !important;">
+    </nav>
 
-      <!-- LEVEL 3 STICKY NOTIFICATION BADGE ROW -->
- 
 
-      <!-- LEVEL 4 STICKY METADATA INFO BAR -->
-      <!-- Styled matching your yellow corporate matrix framework card -->
 
-  <button (click)="testToast('aaaaaa','danger')">
-  danger toast
-</button>
+    <!-- Column 2: REPLACING THE ENTIRE [main-content] ELEMENT HOOK FOR STICKY INSIDE-COLUMN RETENTION -->
+    <!-- ❌ h-100 cuts the parent container short, causing sticky items to push off at the bottom -->
+    <!-- ✅ min-h-100 lets the parent grow with the content so sticky items stay locked all the way to the bottom -->
+
+    <div main-content class="w-100 min-h-100 position-relative px-3">
+
+        <!-- 🛑 SOLID STICKY CONTAINER: Encapsulates Level 3 & 4 inside the scroll zone -->
+        <div class="sticky-top w-100 border-bottom pt-2 pb-1"
+            style="z-index: 1020; top: 0; background-color: #ffffff !important;">
+
+            <!-- LEVEL 3 STICKY NOTIFICATION BADGE ROW -->
+
+
+            <!-- LEVEL 4 STICKY METADATA INFO BAR -->
+            <!-- Styled matching your yellow corporate matrix framework card -->
+
+            <button (click)="testToast('aaaaaa','danger')">
+                danger toast
+            </button>
+
+        </div>
+
+        <!-- THE ACTUAL CONTENT PANELS IN THE TIMELINE FLOW -->
+
+
+        @let server = serverStatus(); <!-- unpack the signals, so () not-->
+        @let shown = filteredEvents();
+
+        @if (server.error) {
+        <div>
+            <span class="h5">{{server.Message}}</span>
+        </div>
+        }
+
+        <div class="d-flex align-items-center scrollTogcw_1">
+            <div class="ps-md-5 h6 mb-0 d-flex">
+                <!-- abs-w-80 minimises single/multiple 's' flicker -->
+                <span class="abs-w-80">{{shown.length}} Event{{shown.length !== 1 ? 's' : ''}}</span>
+
+                <span class="ms-1 font0_625" aria-hidden="true">&#x1F50E;</span>
+
+                <input type="text" class="abs-w-160" aria-label="Filter events" [value]="filterText()"
+                    (input)="onFilterInput($event)">
+
+                <button type="button" aria-label="Clear filter"
+                    class="ms-1 btn btn-sm btn2026 btn-outline-secondary align-self-center"
+                    (click)="clearFilter()">x</button>
+            </div>
+
+            <div>
+                @if (choices.isLoading()) {
+                <span class="font0_625 ms-2" role="status">Loading…</span>
+                }
+                @if (choices.error()) {
+                <span class="font0_625 ms-2" role="alert">Could not load events - use Refresh to retry</span>
+                }
+                @if (underQuotaDisabledChoiceFound()) {
+                <div class="bg-warning rounded px-1 font0_625 ms-2 no-wrap d-flex flex-row">
+                    <div>Locked choice(s) </div>
+                    <div class="d-none d-sm-block">under quota detected</div>
+                </div>
+                }
+            </div>
+        </div>
+
+        @if (showActivity()) {
+        <!-- global chart statistics, quick way to see activity business by date -->
+        <div class="d-none d-sm-block w-100 mb-2">
+           
+       
+                            <event-chart [eventId]="0" [cId]="tenantService.cId()" (rendered)="scrollToActivity()" />
+                     
+        </div>
+        }
+
+        <div class="mb-5">
+
+            @for (E of shown; track E.eventId) {
+
+            <div class="statsdetail fontScaleVH mt-2"> <!-- header row of event with buttons -->
+
+                <div class="d-flex align-items-center" [class.choiceIssueStatusDetail]="E.error">
+                    <!-- alphabetic character for the event -->
+                    <div class="d-flex justify-content-between abs-w-50 nopadding ps-1 pe-2">
+                        <span class="pe-1 pe-sm-2 font0_625">{{E.ascii_char}}</span>
+                        <span class="h6 pe-1 text-end">{{E.eventId}}</span>
+                    </div>
+
+                    <div class="flex9 text-start nowrapping ps-sm-3" [style.color]="E.error ? 'yellow' : 'blue'">
+                        {{E.name}}
+                    </div>
+
+                    <div class="flex2 text-start zoom">
+                        <div
+                            [class]="'font0_625 me-2 me-md-3 rounded abs-w-80 text-center border border-dark ' + (E.eventStatus | MultipleClassesPipe:'Status')">
+                            {{ E.eventStatus }}
+                        </div>
+
+                    </div>
+
+                    <div class="d-none d-sm-flex flex2 text-start zoom statistic_date_h flex-row align-items-center">
+                        <!-- flex: 3,2,2 in the details row below for column alignment -->
+                        <div>{{E.active_finish_date | date: "dd/MM/yyyy '-' HH:mm"}}</div>
+                    </div>
+
+                    <div class="flex3">
+                        <div class="flex3 d-flex ms-md-3 justify-content-between align-self-start cmsSelBtn">
+                            <button type="button" class="navh2stat abs-w-50 d-none d-sm-block" aria-label="Preview"
+                                (click)="displayCMSPreview(E.eventId)">Preview</button>
+                            <button type="button" class="navh2stat abs-w-50 ms-2" aria-label="Admin"
+                                (click)="loadView('/secure/admin', E.eventId)">Admin</button>
+                            <button type="button" class="navh2stat abs-w-50 ms-2" aria-label="CMS"
+                                (click)="loadView('/secure/cms', E.eventId)">CMS</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-row justify-content-end"> <!-- latest row and chart button-->
+
+                    <div class="d-flex flex-row ms-5 ps-2 font0_625 px-1 subtle-badge1 justify-content-start">
+                        @if (E.statistics.length === 0) {
+                        <div class="me-1">{{noDataAvailable}}</div>
+                        } @else {
+                        @if (isDataHidden(E)) {
+                        <div class="me-1">{{dataHidden}}</div>
+                        }
+                        {{E.dayCount}} {{E.dayCount === 1 ? daySince : daysSince}}
+                        }
+                    </div>
+
+                    @if (E.mostRecentCreatedAt) {
+                    <div class="d-flex justify-content-end mostrecent font0_625">
+                        <div>
+                            <span class="me-2">
+                                Latest: {{E.mostRecentCreatedAt | date: "dd/MM/yyyy - HH:mm"}}</span>
+                            <span>pId {{E.mostRecentpId}}</span>
+                        </div>
+                        <button type="button" aria-label="Show Chart" class="d-none d-sm-block ms-5"
+                            [attr.aria-expanded]="openCharts().has(E.eventId)" (click)="toggleChart(E.eventId)">
+                            <mat-icon class="small">bar_chart</mat-icon>
+                        </button>
+                    </div>
+                    }
+                </div>
+
+                @if (openCharts().has(E.eventId)) {
+                <div class="d-none d-sm-block w-100">
+                    <event-chart [eventId]="E.eventId" [cId]="tenantService.cId()" />
+                </div>
+                }
+
+                <!-- the actual details row i.e. each choice with its totals -->
+                @if (!isDataHidden(E)) {
+                @for (choice of E.statistics; track $index) {
+
+                <div class="d-flex statsdetailchoice" [class.choiceDisabled2]="!choice.publicVisible">
+
+                    <div style="min-width: 0;" class="flex1 text-end pe-2" [class.strike]="!choice.publicVisible">
+                        {{choice.choiceOrder}}
+                    </div>
+
+                    <!-- choice / workshop -->
+                    <div style="min-width: 0;" class="flex16 ps-2 crop-text"
+                        [class.choiceIssueStatusDetail]="choice.error">
+                        {{choice.choice}}
+                    </div>
+
+                    <div class="flex3"></div>
+
+                    <div class="flex2 d-flex justify-content-end align-self-start statusChoiceItem me-2"
+                        [class]="choice.status" [class.choiceEnabled]="choice.publicVisible"
+                        [class.choiceDisabled]="!choice.publicVisible">
+                        <div class="d-flex justify-content-end">{{choice.total}}</div>
+                    </div>
+
+                    <div class="flex2 d-flex justify-content-end me-2">
+                        @if (choice.quota === -1) {
+                        <span aria-label="unlimited">&infin;</span>
+                        } @else {
+                        {{choice.quota}}
+                        }
+                    </div>
+
+                    <div class="flex5 font0_625 my-auto">
+                        <div class="d-flex flex-row justify-content-center align-self-start align-items-center">
+                            <div class="d-none d-md-block statistic_date nowrapping flex2 ms-1">
+                                @if (!choice.error) {
+                                <div class="zoom nopadding">
+                                    {{choice.displayTill | date: "dd/MM/yyyy '-' HH:mm"}}
+                                </div>
+                                } @else {
+                                <!-- orphaned choices are those in t14 that cannot be mapped back to offerings in cms10 -->
+                                <div class="ps-2 choiceIssueStatus font0_625 crop-text">
+                                    Orphaned choice(s) t14
+                                </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                }
+                }
+
+            </div>
+            }
+
+        </div>
+
+        <hr>
+
+        <!-- archived data awaiting a final purge; loads itself, so there may be a jump -->
+        <div style="min-height: 28px;">
+            <!--        <purgelist />   -->
+
+
+        </div>
+
+        <!-- server info -->
+        <div class="mt-3 mb-3" style="font-size: .75rem; min-height: 230px;">
+
+            <div class="d-flex flex-row"><span class="abs-w-100">ng</span> {{tenantService.version()}}</div>
+            <div class="d-flex flex-row"><span class="abs-w-100">js</span> {{server.serverVersion}}</div>
+            <div class="d-flex flex-row">
+                <span class="abs-w-100">Server</span> {{server.deployedAs}} - {{server.Database}}
+            </div>
+            <div class="d-flex flex-row"><span class="abs-w-100">Size</span> {{server.ServerMB}} MB</div>
+
+            @if (server.serverTime) {
+            <div class="d-flex flex-column">
+                <div>UTC Times:<br></div>
+                <div class="ms-2">
+                    <div class="d-flex flex-row">
+                        <div class="abs-w-90">DB Time</div>
+                        <div>{{server.dbTime}}</div>
+                    </div>
+                    <div class="d-flex flex-row">
+                        <span class="abs-w-90">Server</span> {{server.serverTime}}
+                    </div>
+                    <div class="d-flex flex-row">
+                        <!-- the user's device local time -->
+                        <span class="abs-w-90">Device</span> {{deviceTime()}}
+                    </div>
+                </div>
+            </div>
+            }
+
+            <hr>
+        </div>
+
+
+
+
+
+
+
+
 
     </div>
-
-    <!-- THE ACTUAL CONTENT PANELS IN THE TIMELINE FLOW -->
-            
-
-                        @let server = serverStatus(); <!-- unpack the signals, so () not-->
-                        @let shown = filteredEvents();
-
-                        @if (server.error) {
-                        <div>
-                            <span class="h5">{{server.Message}}</span>
-                        </div>
-                        }
-
-                        <div class="d-flex align-items-center scrollTogcw_1">
-                            <div class="ps-md-5 h6 mb-0 d-flex">
-                                <!-- abs-w-80 minimises single/multiple 's' flicker -->
-                                <span class="abs-w-80">{{shown.length}} Event{{shown.length !== 1 ? 's' : ''}}</span>
-
-                                <span class="ms-1 font0_625" aria-hidden="true">&#x1F50E;</span>
-                                <input type="text" class="abs-w-160" aria-label="Filter events"
-                                    [value]="filterText()" (input)="onFilterInput($event)">
-                                <button type="button" aria-label="Clear filter"
-                                    class="ms-1 btn btn-sm btn2026 btn-outline-secondary align-self-center"
-                                    (click)="clearFilter()">x</button>
-                            </div>
-
-                            <div>
-                                @if (choices.isLoading()) {
-                                <span class="font0_625 ms-2" role="status">Loading…</span>
-                                }
-                                @if (choices.error()) {
-                                <span class="font0_625 ms-2" role="alert">Could not load events - use Refresh to retry</span>
-                                }
-                                @if (underQuotaDisabledChoiceFound()) {
-                                <div class="bg-warning rounded px-1 font0_625 ms-2 no-wrap d-flex flex-row">
-                                    <div>Locked choice(s) </div>
-                                    <div class="d-none d-sm-block">under quota detected</div>
-                                </div>
-                                }
-                            </div>
-                        </div>
-
-                        @if (showActivity()) {
-                        <!-- global chart statistics, quick way to see activity business by date -->
-                        <div class="d-none d-sm-block w-100 mb-2">
-FIX CHARTS
-                            <!--  
-                            <event-chart [eventId]="0" [cId]="tenantService.cId()" (rendered)="scrollToActivity()" />
-                        -->
-                        </div>
-                        }
-
-                        <div class="mb-5">
-
-                            @for (E of shown; track E.eventId) {
-
-                            <div class="statsdetail fontScaleVH mt-2"> <!-- header row of event with buttons -->
-
-                                <div class="d-flex align-items-center" [class.choiceIssueStatusDetail]="E.error">
-                                    <!-- alphabetic character for the event -->
-                                    <div class="d-flex justify-content-between abs-w-50 nopadding ps-1 pe-2">
-                                        <span class="pe-1 pe-sm-2 font0_625">{{E.ascii_char}}</span>
-                                        <span class="h6 pe-1 text-end">{{E.eventId}}</span>
-                                    </div>
-
-                                    <div class="flex9 text-start nowrapping ps-sm-3"
-                                        [style.color]="E.error ? 'yellow' : 'blue'">
-                                        {{E.name}}
-                                    </div>
-
-                                    <div class="flex2 text-start zoom">
-<div [class]="'font0_625 me-2 me-md-3 rounded abs-w-80 text-center border border-dark ' + (E.eventStatus | MultipleClassesPipe:'Status')">
-    {{ E.eventStatus }}
-</div>
-
-                                    </div>
-
-                                    <div class="d-none d-sm-flex flex2 text-start zoom statistic_date_h flex-row align-items-center">
-                                        <!-- flex: 3,2,2 in the details row below for column alignment -->
-                                        <div>{{E.active_finish_date | date: "dd/MM/yyyy '-' HH:mm"}}</div>
-                                    </div>
-
-                                    <div class="flex3">
-                                        <div class="flex3 d-flex ms-md-3 justify-content-between align-self-start cmsSelBtn">
-                                            <button type="button" class="navh2stat abs-w-50 d-none d-sm-block"
-                                                aria-label="Preview"
-                                                (click)="displayCMSPreview(E.eventId)">Preview</button>
-                                            <button type="button" class="navh2stat abs-w-50 ms-2" aria-label="Admin"
-                                                (click)="loadView('/secure/admin', E.eventId)">Admin</button>
-                                            <button type="button" class="navh2stat abs-w-50 ms-2" aria-label="CMS"
-                                                (click)="loadView('/secure/cms', E.eventId)">CMS</button>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="d-flex flex-row justify-content-end"> <!-- latest row and chart button-->
-
-                                    <div class="d-flex flex-row ms-5 ps-2 font0_625 px-1 subtle-badge1 justify-content-start">
-                                        @if (E.statistics.length === 0) {
-                                        <div class="me-1">{{noDataAvailable}}</div>
-                                        } @else {
-                                        @if (isDataHidden(E)) {
-                                        <div class="me-1">{{dataHidden}}</div>
-                                        }
-                                        {{E.dayCount}} {{E.dayCount === 1 ? daySince : daysSince}}
-                                        }
-                                    </div>
-
-                                    @if (E.mostRecentCreatedAt) {
-                                    <div class="d-flex justify-content-end mostrecent font0_625">
-                                        <div>
-                                            <span class="me-2">
-                                                Latest: {{E.mostRecentCreatedAt | date: "dd/MM/yyyy - HH:mm"}}</span>
-                                            <span>pId {{E.mostRecentpId}}</span>
-                                        </div>
-                                        <button type="button" aria-label="Show Chart" class="d-none d-sm-block ms-5"
-                                            [attr.aria-expanded]="openCharts().has(E.eventId)"
-                                            (click)="toggleChart(E.eventId)">
-                                            <mat-icon class="small">bar_chart</mat-icon>
-                                        </button>
-                                    </div>
-                                    }
-                                </div>
-
-                                @if (openCharts().has(E.eventId)) {
-                                <div class="d-none d-sm-block w-100">
-                                    <event-chart [eventId]="E.eventId" [cId]="tenantService.cId()" />
-                                </div>
-                                }
-
-                                <!-- the actual details row i.e. each choice with its totals -->
-                                @if (!isDataHidden(E)) {
-                                @for (choice of E.statistics; track $index) {
-
-                                <div class="d-flex statsdetailchoice" [class.choiceDisabled2]="!choice.publicVisible">
-
-                                    <div style="min-width: 0;" class="flex1 text-end pe-2"
-                                        [class.strike]="!choice.publicVisible">
-                                        {{choice.choiceOrder}}
-                                    </div>
-
-                                    <!-- choice / workshop -->
-                                    <div style="min-width: 0;" class="flex16 ps-2 crop-text"
-                                        [class.choiceIssueStatusDetail]="choice.error">
-                                        {{choice.choice}}
-                                    </div>
-
-                                    <div class="flex3"></div>
-
-                                    <div class="flex2 d-flex justify-content-end align-self-start statusChoiceItem me-2"
-                                        [class]="choice.status"
-                                        [class.choiceEnabled]="choice.publicVisible"
-                                        [class.choiceDisabled]="!choice.publicVisible">
-                                        <div class="d-flex justify-content-end">{{choice.total}}</div>
-                                    </div>
-
-                                    <div class="flex2 d-flex justify-content-end me-2">
-                                        @if (choice.quota === -1) {
-                                        <span aria-label="unlimited">&infin;</span>
-                                        } @else {
-                                        {{choice.quota}}
-                                        }
-                                    </div>
-
-                                    <div class="flex5 font0_625 my-auto">
-                                        <div class="d-flex flex-row justify-content-center align-self-start align-items-center">
-                                            <div class="d-none d-md-block statistic_date nowrapping flex2 ms-1">
-                                                @if (!choice.error) {
-                                                <div class="zoom nopadding">
-                                                    {{choice.displayTill | date: "dd/MM/yyyy '-' HH:mm"}}
-                                                </div>
-                                                } @else {
-                                                <!-- orphaned choices are those in t14 that cannot be mapped back to offerings in cms10 -->
-                                                <div class="ps-2 choiceIssueStatus font0_625 crop-text">
-                                                    Orphaned choice(s) t14
-                                                </div>
-                                                }
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                }
-                                }
-
-                            </div>
-                            }
-
-                        </div>
-
-                        <hr> 
-
-                        <!-- archived data awaiting a final purge; loads itself, so there may be a jump -->
-                        <div style="min-height: 28px;">
-                         <!--        <purgelist />   -->
-                     
-                            
-                        </div>
-
-                        <!-- server info -->
-                        <div class="mt-3 mb-3" style="font-size: .75rem; min-height: 230px;">
-
-                            <div class="d-flex flex-row"><span class="abs-w-100">ng</span> {{tenantService.version()}}</div>
-                            <div class="d-flex flex-row"><span class="abs-w-100">js</span> {{server.serverVersion}}</div>
-                            <div class="d-flex flex-row">
-                                <span class="abs-w-100">Server</span> {{server.deployedAs}} - {{server.Database}}
-                            </div>
-                            <div class="d-flex flex-row"><span class="abs-w-100">Size</span> {{server.ServerMB}} MB</div>
-
-                            @if (server.serverTime) {
-                            <div class="d-flex flex-column">
-                                <div>UTC Times:<br></div>
-                                <div class="ms-2">
-                                    <div class="d-flex flex-row">
-                                        <div class="abs-w-90">DB Time</div>
-                                        <div>{{server.dbTime}}</div>
-                                    </div>
-                                    <div class="d-flex flex-row">
-                                        <span class="abs-w-90">Server</span> {{server.serverTime}}
-                                    </div>
-                                    <div class="d-flex flex-row">
-                                        <!-- the user's device local time -->
-                                        <span class="abs-w-90">Device</span> {{deviceTime()}}
-                                    </div>
-                                </div>
-                            </div>
-                            }
-
-                            <hr>
-                        </div>
-
-             
-
-
-
-
-
-     
-
-  </div>
 
 
 </app-workspace-view>

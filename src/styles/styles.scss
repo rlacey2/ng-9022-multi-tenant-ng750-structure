@@ -13,6 +13,8 @@
 :root {
   --primary-color: #0d6efd;
   --secondary-color: #6c757d;
+
+  --btn-text-color: #000000;
  
 
   /* 📏 CORE LAYOUT FRAME GEOMETRY GEOMETRY VARIABLES */
@@ -20,6 +22,121 @@
   --sidebar-left-width: 140px;
   --sidebar-right-width: 140px;
 }
+
+
+
+// =====================================================
+// TENANT HEADER THEMING
+// =====================================================
+
+.tenant-header {
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  border-bottom: 1px solid var(--header-border);
+
+  // Bootstrap navbar integration
+  --bs-navbar-color: var(--nav-text);
+  --bs-navbar-hover-color: var(--nav-hover-text);
+  --bs-navbar-active-color: var(--nav-active-text);
+  --bs-navbar-brand-color: var(--header-text);
+  --bs-navbar-brand-hover-color: var(--header-text);
+}
+
+// =====================================================
+// HEADER NAVIGATION
+// =====================================================
+
+.tenant-header .tenant-nav-link {
+  color: var(--nav-text);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.tenant-header .tenant-nav-link:hover {
+  color: var(--nav-hover-text);
+  background-color: var(--nav-hover-bg);
+}
+
+.tenant-header .tenant-nav-link.active-nav-link {
+  color: var(--nav-active-text);
+  background-color: var(--nav-active-bg);
+  border-color: var(--nav-active-border);
+}
+
+// =====================================================
+// HEADER ACTION BUTTONS
+// =====================================================
+
+.tenant-header .tenant-action-btn {
+  color: var(--action-text);
+  background-color: var(--action-bg);
+  border: 1px solid var(--action-border);
+  transition: all .2s ease;
+}
+
+.tenant-header .tenant-action-btn:hover {
+  color: var(--action-hover-text);
+  background-color: var(--action-hover-bg);
+  border-color: var(--action-hover-border);
+}
+
+.tenant-header .tenant-action-btn:active {
+  color: var(--action-active-text);
+  background-color: var(--action-active-bg);
+}
+
+// =====================================================
+// LOWER PAGE NAVIGATION
+// =====================================================
+
+.nav-menu-local .nav2026 {
+  color: var(--local-nav-text);
+  background-color: var(--local-nav-bg);
+  border: 1px solid var(--local-nav-border);
+  border-radius: 7px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.nav-menu-local .nav2026:hover {
+  color: var(--local-nav-hover-text);
+  background-color: var(--local-nav-hover-bg);
+}
+
+.nav-menu-local .nav2026.active,
+.nav-menu-local .nav2026[aria-current="page"] {
+  color: var(--local-nav-active-text);
+  background-color: var(--local-nav-active-bg);
+}
+
+// =====================================================
+// FOCUS INDICATORS
+// =====================================================
+
+.tenant-header button:focus-visible,
+.tenant-header a:focus-visible,
+.nav-menu-local .nav2026:focus-visible {
+  outline: 3px solid var(--theme-focus-ring);
+  outline-offset: 2px;
+}
+
+.tenant-toggler-icon {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  background-image:
+    linear-gradient(var(--header-text), var(--header-text)),
+    linear-gradient(var(--header-text), var(--header-text)),
+    linear-gradient(var(--header-text), var(--header-text));
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+  background-position: center 20%, center 50%, center 80%;
+}
+
+
 
 /* EXAMPLE OF USING THE VARIANT ATTRIBUTES IN SCSS CALC OPERATIONS */
 .auth-layout-wrapper {
