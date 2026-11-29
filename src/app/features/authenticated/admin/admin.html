@@ -2,43 +2,46 @@
 <app-workspace-view pageTitle="Admin">
 
   <!-- Column 1: Left Workspace Activities Sidebar -->
-  <div left-sidebar #leftSidebarRef class="workspace-sidebar list-group list-group-flush p-2 gap-1"
-    >
+  <div left-sidebar #leftSidebarRef class="workspace-sidebar list-group list-group-flush p-2 gap-1">
     <button class="btn btn-outline-primary btn-sm text-start py-2">Clear</button>
-   
+
     <!-- src/app/features/authenticated/components/admin/admin.component.html (or left-sidebar block) -->
- 
-    
-     <button class="btn btn-outline-primary text-start py-2 shadow-sm">Save</button>
+
+    <button class="btn btn-outline-primary btn-sm text-start py-2 shadow-sm">Save</button>
     <button class="btn btn-outline-primary btn-sm text-start py-2">Cancel</button>
     <button class="btn btn-outline-primary btn-sm text-start py-2">Validation</button>
-   
+
   </div>
 
-    <!-- Column 3: Right Workspace Inspector Sidebar -->
-  <div right-sidebar #rightSidebarRef class="workspace-sidebar list-group list-group-flush p-2 gap-1"
-   >
- <button class="btn btn-outline-primary btn-sm text-start py-2">Reports</button>
+  <!-- Column 3: Right Workspace Inspector Sidebar -->
+  <div right-sidebar #rightSidebarRef class="workspace-sidebar list-group list-group-flush p-2 gap-1">
+    <button class="btn btn-outline-primary btn-sm text-start py-2">Reports</button>
   </div>
 
   <!-- Column 2: REPLACING THE ENTIRE [main-content] ELEMENT HOOK FOR STICKY INSIDE-COLUMN RETENTION -->
- <!-- ❌ h-100 cuts the parent container short, causing sticky items to push off at the bottom -->
-<!-- ✅ min-h-100 lets the parent grow with the content so sticky items stay locked all the way to the bottom -->
+  <!-- ❌ h-100 cuts the parent container short, causing sticky items to push off at the bottom -->
+  <!-- ✅ min-h-100 lets the parent grow with the content so sticky items stay locked all the way to the bottom -->
 
   <div main-content class="w-100 min-h-100 position-relative">
-    
+
     <!-- 🛑 SOLID STICKY CONTAINER: Encapsulates Level 3 & 4 inside the scroll zone -->
-    <div class="sticky-top w-100 border-bottom pt-2 pb-1" style="z-index: 1020; top: 0; background-color: #ffffff !important;">
-      
+    <div class="sticky-top w-100 border-bottom pt-2 pb-1"
+      style="z-index: 1020; top: 0; background-color: #ffffff !important;">
+
       <!-- LEVEL 3 STICKY NOTIFICATION BADGE ROW -->
       <div class="px-3 mb-2 d-flex gap-2">
-        <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 small fw-semibold">Status Override</span>
-        <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 small fw-semibold">Public Now</span>
+        <span
+          class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 small fw-semibold">Status
+          Override</span>
+        <span
+          class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 small fw-semibold">Public
+          Now</span>
       </div>
 
       <!-- LEVEL 4 STICKY METADATA INFO BAR -->
       <!-- Styled matching your yellow corporate matrix framework card -->
-      <div class="p-2 border rounded-3 mx-3 d-flex gap-3 shadow-sm" style="background-color: #e9edc9 !important; border-color: #ccd5ae !important;">
+      <div class="p-2 border rounded-3 mx-3 d-flex gap-3 shadow-sm"
+        style="background-color: #e9edc9 !important; border-color: #ccd5ae !important;">
         <div class="flex-grow-1">
           <label class="extra-small text-muted d-block fw-bold mb-1 text-uppercase tracking-wider">Name*</label>
           <div class="fw-bold text-dark fs-5">0 Credit Card</div>
@@ -57,8 +60,8 @@
 
     <!-- THE ACTUAL CONTENT -->
     <div class="workspace-scroll-body p-3 d-flex flex-column gap-2">
-      
- <h1>admin</h1>
+
+      <h1>admin</h1>
 
     </div>
 
