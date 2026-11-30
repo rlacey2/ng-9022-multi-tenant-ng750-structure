@@ -1,0 +1,50 @@
+// many replaced by new tenant theming  
+// if not used then not compiled into build
+
+$hoverAlpha_2024: #f8eaf9; // status hover for the event and admin below the grid for choices
+$hoverAlpha_2024_child: #f1d0f3;
+$hoverBeta_2024: #f8eaf9; // #fbf3af;
+$hoverRow1: #f3e9b8; // cms / events etc across a row /* whiteish brownish */
+$hoverInput1: #ecd872; // with the row above
+
+$workshopHeaderBkg: #e9e9aa;
+$alphaOdd: #f8f8d2; // used on status and admin below grid
+$alphaEven: #FFFfe6;
+$transitionDuration: 1.8s;
+$loginTextColour: red;
+// cms panels - through nested layers  
+// changed 20251016
+$cmsPanelAJ_d1 : rgb(229, 195, 233); //   // was #dbd9dc;
+$cmsPanelAJ_d2 : rgba(193, 154, 107, 0.563); // was #dbd9dc; e.g. 1.A) Promotion Codes
+$cmsPanelAJ_d3 : rgb(240, 230, 227); // was #f2f4ee;   // these are 8.b.* and 9.b.*
+$cmsPanelAJ_d4 : rgb(246, 58, 12); // was #e2e7fb;  // these are children of 8.b.* and 9.b.*
+
+$cmsPanelAJHover: rgb(190, 246, 185); // ALL panels .cmsPanelAJ  cms 1.. 10 good for black background
+$cmsPanelAJ_d2Hover2: rgb(226, 235, 215);
+$cmsPanelAJ_d2Hover3: rgb(243 238 233);
+$cmsPanelAJ_d2Hover4: rgb(243 238 233);
+
+// jmbtest navbar and branding classes @@ some of these are in holygrail, 
+// @mixin company is used to prepare company themeing
+
+// ability to set a per item class in the router array structure
+
+// admin page
+$adminGridDetailFontSize: 16px; // changing effects the ui at the header for filter overlap
+
+$BrandBackgroundColour: #F4F2ED; // jmb 2023
+$BrandBackgroundColour2: #F4F2ED;
+$BrandTextColour: white;
+$BrandBackgroundColourBlur: #bf3860;
+$BrandMenuTextColour: black;
+$BrandMenuHoverColour: orange;
+$BrandMenuHoverTextColour: black;
+$BrandMenuRounding: 12px;
+$BrandLoginHoverColour: #ede2e5; // needs to blur so not obvious to public
+$BrandLoginTextColour: #eee6e6; // needs to blur so not obvious to public
+$menuTextColour2 : black;
+
+$isDirtyBackGround : #f7ce83;
+
+
+$zindex-dropdown: 2021 !default; // was  1000 !default ;

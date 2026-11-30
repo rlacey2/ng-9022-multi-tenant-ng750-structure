@@ -1,4 +1,6 @@
 /* src/styles.scss */
+
+@use 'variables2027' as *; // only in the build if used here
 @import 'bootstrap/scss/bootstrap';
 
 /* In your global styles.scss (choose one prebuilt theme, or use your custom theme) */
@@ -7,7 +9,7 @@
 /* OR, if you only need the overlay positioning without a prebuilt theme: */
 //@import '@angular/cdk/overlay-prebuilt.css';
 
-
+ 
 // 1. Central Design System Fallbacks
 /* Dynamic Multi-Tenant Company Branding */
 :root {
@@ -320,4 +322,143 @@ give your active tab highlights a clean, polished appearance that coordinates be
   width: var(--sidebar-right-width);
   min-width: var(--sidebar-right-width);
   /* Optional: add flex-shrink: 0; if this sits inside a flex row */
+}
+
+.truncate,
+.nowrapping,
+.ellipsis,
+.crop-text,
+.truncate-cell {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon-text {
+    display: flex;
+    align-items: center;
+}
+
+
+/* technical debit make this a class and apply every where */
+.HFItemEditBtn>mat-icon,
+.ckeEditBtn>mat-icon,
+.ebtEditBtn>mat-icon,
+.mostrecent mat-icon,
+crfield-box mat-icon,
+mat-icon.small {
+    height: 12px !important;
+    width: 12px !important;
+    font-size: 14px !important;
+}
+
+
+.subtle-badge1 {
+  background-color: #d4c305;
+  /* Subtle pastel yellow #d4c305 */
+  color: black;
+  /* Clear, readable red text */
+  border-radius: 8px;
+  /* Smoothly rounded corners */
+  margin: 2px 2px;
+  /* Padding to give the text breathing room */
+  display: inline-block;
+  /* Keeps the padding intact without stretching full-width */
+}
+
+
+// 1. Base behavior (preserves .mat-mdc-form-field specificity)
+[class*="abs-w-"].mat-mdc-form-field,
+[class*="abs-w-"],
+.abs_percent-90,
+.abs_date_time,
+.abs_date_time_icon,
+.logoWidth {
+  min-width: var(--abs-w);
+  max-width: var(--abs-w);
+}
+
+// 2. Generate all standard pixel sizes
+$widths: (
+  20, 30, 40, 50, 60, 70, 80, 90, 100, 105, 110, 120, 130, 140, 150, 155,
+  160, 170, 175, 180, 190, 195, 200, 203, 210, 220, 240, 250, 280, 300, 320,
+  350, 360, 380, 400
+);
+
+@each $w in $widths {
+  .abs-w-#{$w} { --abs-w: #{$w}px; }
+}
+
+// 3. Semantic aliases & special cases
+.abs_percent-90      { --abs-w: 90%; }
+.abs_date_time       { --abs-w: 170px; } // no icon
+.abs_date_time_icon  { --abs-w: 195px; }
+.logoWidth           { --abs-w: 240px; }
+.abs-w-all           { --abs-w: unset; }
+
+.max-w-250-200-cropped { // 20250726
+  min-width: 200px;
+  max-width: 200px;
+  text-overflow: ellipsis;
+}
+
+// .flex1 
+@for $i from 1 through 16 { .flex#{$i} { flex: $i; } }
+
+
+.adminChoiceFeedback,
+.statusChoiceItem {
+  border-radius: 10px;
+  text-align: center;
+  margin: 1px;
+  color: black;
+}
+
+/* some of these dynamically added in code when processing an event on admin / status after code logic */
+.choiceEnabled {
+  /* background-color: #65CC65; */
+  color: green;
+  font-weight: 700;
+}
+
+.choiceDisabled {
+  /*  background-color: #cc2828; */
+  color: red;
+  font-weight: 700;
+}
+
+ 
+.promotionItem:hover,
+.adminItem.seminarItem:hover,
+.adminItem.wksgroup:hover,
+.csvFields:hover,
+.wksgroupline:hover,
+ 
+.workshop .wksgroupHeader:hover {
+  background-color: $hoverAlpha_2024;
+  border: 1px solid;
+}
+
+
+.statsdetailchoice,
+.tLine {
+  transition: background 1.2s ease-in-out;
+  border-radius: 10px;
+}
+
+
+.archivedWithDataContainer button,
+.statsdetail button,
+.fixedContainer button,
+.hg-component-hf-details button {
+  border-radius: 10px;
+  color: black;
+  font-size: 12px;
+  border: red;
+  transition: var(--default-transition, 0.8s);
+}
+
+.font0_625 {
+  font-size: 0.625em;
+  //  font-size:  calc((1em + 1vw) * .625);   
 }

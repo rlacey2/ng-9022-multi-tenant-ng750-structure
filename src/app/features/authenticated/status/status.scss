@@ -1,11 +1,14 @@
+@use 'variables2027' as *; // only in the build if used here
+
+
 .status-container {
-  padding: 20px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  background-color: #fafafa;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fafafa;
 }
 
-
+$transitionDuration: 1.8s;
 
 
 a.btn.btn-sm.btn2026.btn-xs2.disabled:hover {
@@ -55,4 +58,62 @@ mat-icon.smallicon {
     height: 12px !important;
     width: 12px !important;
     font-size: 12px !important;
+}
+
+ 
+
+.statsdetail {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: background-color $transitionDuration ease-in-out,
+              border-color $transitionDuration ease-in-out;
+}
+
+.statsdetail button:hover {
+  background-color: cyan;
+}
+
+.statsdetail:hover  {
+  background-color: $hoverAlpha_2024;
+  border: 1px solid;
+}
+ 
+.statsdetail:nth-child(even) {
+    background: $alphaEven;
+}
+
+.statsdetailchoice:hover  {
+  background-color: $hoverAlpha_2024_child;
+}
+
+ 
+.statsdetail:nth-child(odd) {
+    background: $alphaOdd;
+}
+
+.fontScaleVH {
+  // Never smaller than 13px (0.8125rem), scales with viewport, never larger than 18px (1.125rem)
+  font-size: clamp(0.8125rem, 1.5vh, 1.125rem);
+}
+
+.cmsSelBtn>.mat-mdc-raised-button {
+  line-height: 20px;
+  margin-left: 2px;
+  margin-right: 2px;
+}
+
+
+.choiceIssueStatus {
+  border-radius: 10px;
+  color: black;
+  background-color: #FAA0A0;
+  margin-top: 3px;
+}
+
+.choiceIssueStatusDetail {
+  border-radius: 10px;
+  color: black;
+  background-color: #FAA0A0;
+  margin-top: 3px;
+  margin-left: 3px;
 }
