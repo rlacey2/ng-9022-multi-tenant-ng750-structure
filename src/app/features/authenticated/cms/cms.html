@@ -1,6 +1,16 @@
 <!-- src/app/features/authenticated/components/cms/cms.component.html -->
 <app-workspace-view pageTitle="CMS">
 
+
+     <!-- component header actions -->
+    <nav header-actions class="nav-menu-local navbar navbar-expand rounded mx-1 flex-shrink-0 gap-1">
+     
+        <ul class="navbar-nav ms-auto m-5 gap-2">
+              <li class="nav-item nav2026" (click)="search()">Search</li>
+           </ul>
+
+    </nav>
+
   <!-- Column 1: Left Workspace Activities Sidebar -->
   <div left-sidebar #leftSidebarRef class="workspace-sidebar list-group list-group-flush p-2 gap-1"
     >

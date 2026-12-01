@@ -59,13 +59,12 @@ activates the moment they pass the authGuard and shuts down cleanly the moment t
   //  this.timeoutService.stopTracking(); // this.timeoutService.startTracking(); covered by SessionTimeoutService effect in constructor
   }
 
-
-
-
+ 
 @HostListener('window:resize', ['$event'])
 onResize(event: UIEvent) { // 👈 Add the parameter here
-  console.log(event);
+//  console.log(event);
 }
+
   private checkScreenSize() {
     if (typeof window !== 'undefined') {
       const mobileState = window.innerWidth < 992;

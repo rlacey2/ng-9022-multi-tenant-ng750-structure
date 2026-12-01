@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, input, OnInit, PLATFORM_ID, signal } from '@angular/core';
+import { Component, computed, effect, EnvironmentInjector, inject, input, OnInit, PLATFORM_ID, signal, ViewContainerRef } from '@angular/core';
 import { WorkspaceViewComponent } from '../../../shared/components/workspace-view/workspace-view';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormMapperChangeTracker } from '../../../shared/utils/FormMapperChangeTracker';
@@ -6,11 +6,15 @@ import { MatExpansionModule  } from '@angular/material/expansion';
 import { MatIconModule  } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { EventConfigurationService } from '../../../core/services/event-configuration.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { EventConfigurationModel } from '../../../shared/models/shared.models';
 import { DiffViewerService } from '../../../shared/undecided/diff-viewer/services/diff-viewer.service';
 import { EVENT_MASTER_ORDER } from '../../../shared/undecided/diff-viewer/config/diff-viewer.config';
-
+import { EventContext } from '../_dialogs/event-search-secure/ec-search-resources/event-context.service';
+import { ECSearchElement } from '../_dialogs/event-search-secure/event-search-secure';
+import { ECSearchDialogService } from '../_services/ec/ecSearchDialog.service';
+import { ECUtilityService } from '../_services/ec/ecUtility.service';
+import { SelectionModel } from '@angular/cdk/collections';
 
 // Use a unique storage key (optionally include the route or feature name)
 const PANEL_STATE_STORAGE_KEY = 'cms_panel_open_states';
@@ -25,15 +29,39 @@ const PANEL_STATE_STORAGE_KEY = 'cms_panel_open_states';
     MatExpansionModule, 
     MatIconModule,  
     MatButtonModule, 
- 
-
     ],
+      providers: [EventContext, ECUtilityService, ECSearchDialogService] 
+
 })
 export class CmsComponent implements OnInit {
  
     private router = inject(Router);
       private readonly diffViewer = inject(DiffViewerService);
    protected readonly eventService = inject(EventConfigurationService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly eventContext = inject(EventContext);
+
+  private envInjector = inject(EnvironmentInjector);
+  vcRef = inject(ViewContainerRef);
+
+  // Inject your real services here.
+   private readonly ecUtilityService = inject(ECUtilityService);
+   private readonly ecSearchDialogService = inject(ECSearchDialogService);
+
+ 
+// A single event is selected, so change the existing SelectionModel to:
+selection = new SelectionModel<ECSearchElement>(false, []);
+
+  readonly currentEvent = this.eventContext.currentEvent;
+  readonly loading = this.eventContext.loading;
+
+  readonly modelType = computed(
+    () => this.currentEvent()?.model_type ?? null
+  );
+
+  readonly eventName = computed(
+    () => this.currentEvent()?.name ?? ''
+  );
 
 
   // 2. Wire directly to the service's working signal (replaces your local signal({...}))
@@ -404,5 +432,27 @@ private openDifference(): void {
   });
 }
 
+
+
+
+
+  search() {
+
+    this.ecSearchDialogService
+      .openDialog(this.envInjector, this.vcRef)
+      .afterClosed()
+ 
+      .subscribe((ec: any) => {
+        if (!ec?.eventId) return; // undefined means cancel
+        //void this.loadCurrentEvent(result.eventId);
+        this.setViewValues(ec);
+      });
+
+
+  }
+
+  setViewValues(ec: any) { // = weHaveAnEventToDisplay 
+    console.log(ec)
+  }
 
 }

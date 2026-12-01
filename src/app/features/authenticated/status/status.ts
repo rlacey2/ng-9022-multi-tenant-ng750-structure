@@ -205,6 +205,8 @@ export class StatusComponent {
     });
   }
 
+  
+
   /** window.scroll rather than scrollIntoView: the latter jumped diagonally on ng21 (see original note). */
   protected scrollToActivity(): void {
     const el = this.document.querySelector<HTMLElement>('.scrollTogcw_1');

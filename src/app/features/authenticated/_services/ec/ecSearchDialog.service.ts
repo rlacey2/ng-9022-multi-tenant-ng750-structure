@@ -7,8 +7,9 @@
 import { Injectable, OnDestroy, inject } from '@angular/core';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { Subscription, Observable } from 'rxjs';
-import { EventSearchSecure } from '../../dialogs/event-search-secure/event-search-secure';
+ 
 import { ECSearchStoreService, ISearchStore } from './ecSearch.store.service';
+import { EventSearchSecure } from '../../_dialogs/event-search-secure/event-search-secure';
 
 @Injectable()
 export class ECSearchDialogService implements OnDestroy { // calls the search popup
@@ -33,6 +34,7 @@ export class ECSearchDialogService implements OnDestroy { // calls the search po
     }
  
     openDialog(envInjector: any, vcRef: any) {
+      
         const dialogRef = this.matDialog.open(EventSearchSecure, {
 
             environmentInjector: envInjector,
@@ -47,20 +49,25 @@ export class ECSearchDialogService implements OnDestroy { // calls the search po
             minWidth: '70vw',
             // vh
             maxHeight: '61vh',
-            minHeight: '59vh',
+            minHeight: '59vh', 
             */
             //   height: '400px',
             //   width: '600px',
 
         } as MatDialogConfig);
+
+         return dialogRef
     }
 
+   
+   
     select(key: any): Observable<ISearchStore> {
         // console.log('ECSearchDialogService')
         return this.esSearchStoreService.select(key); // wire to the store
+      
     }
 
-    ngOnDestroy() {
+    ngOnDestroy() { 
         // this.subscription.unsubscribe();
         this.subs.forEach(sub => sub.unsubscribe());
     }

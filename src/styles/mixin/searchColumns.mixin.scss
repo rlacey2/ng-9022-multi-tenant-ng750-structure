@@ -1,0 +1,79 @@
+/* https://stackoverflow.com/questions/53020792/how-to-set-width-of-mat-table-column-in-angular/53023265 */
+// essentially a scss function or macro
+
+@use "sass:map"; // ng19 20241121
+
+@mixin column-cell-setup($columns) // passed a list of columns with attributes, more may be changed here
+
+    {
+    .mat-column- //  before ng15 for mat- rather that mat-mdc
+
+    //.mat-mdc-cellxx-   // key appended here to create dynamically 
+        {
+        @each $colName, $props in $columns {
+            // 2 loops 
+
+            $width: map.get($props, 'width');
+
+            &#{$colName} //create a class with prefix and this column name like: .mat-column-AttendeeBalance[_ngcontent-inm-c341] 
+
+                {
+                // flex: $width;
+                width: $width;
+                min-width: $width;
+
+                @if map.has-key($props, 'ellipsis') {
+                    white-space: nowrap !important;
+                    overflow: hidden !important;
+                    text-overflow: ellipsis !important;
+                }
+
+                @if map.has-key($props, 'abs-width') {
+                    min-width: map.get($props, 'abs-width');
+                    max-width: map.get($props, 'abs-width');
+                    width: map.get($props, 'abs-width');
+                }
+
+                // overwrite if explicit
+                @if map.has-key($props, 'width') {
+                    width: map.get($props, 'width');
+                }
+
+                @if map.has-key($props, 'min-width') {
+                    min-width: map.get($props, 'min-width');
+                }
+
+                @if map.has-key($props, 'max-width') {
+                    max-width: map.get($props, 'max-width');
+                }
+
+                @if map.has-key($props, 'margin-right') {
+                    margin-right: map.get($props, 'margin-right');
+                }
+
+                @if map.has-key($props, 'margin-left') {
+                    margin-left: map.get($props, 'margin-left');
+                }
+
+                @if map.has-key($props, 'padding-right') {
+                    padding-right: map.get($props, 'padding-right');
+                }
+
+                @if map.has-key($props, 'padding-left') {
+                    padding-left: map.get($props, 'padding-left');
+                }
+
+                @if map.has-key($props, 'color') {
+                    color: map.get($props, 'color');
+                }
+
+                @if map.has-key($props, 'text-align') {
+                    text-align: map.get($props, 'text-align');
+                }
+
+                //     ellipsis: true, color: blue, white-space: nowrap,  overflow: hidden, text-overflow: ellipsis
+
+            }
+        }
+    }
+}

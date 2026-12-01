@@ -1,0 +1,23 @@
+// common tags for search: xycu3kg8j3
+ 
+ @use '../../../../../styles/mixin/searchColumns.mixin.scss' as *;; // new COLUMN attributes check if here;
+
+
+// search dialog widths  + others such as admin;
+@include column-cell-setup(( /* check the mixin code to see if all processed*/
+
+ // overrule by abs-w-350
+  name: (width:60%,  ellipsis: true, color: blue, white-space: nowrap,  overflow: hidden, text-overflow: ellipsis),
+
+  model_type: (width: 102px ),
+  eventStatus: (width: 4rem ),
+  paymentRequired: (width: 4rem ),
+  active: (width: 4rem ),
+  available: (width: 4rem ),
+  archived: (width: 4rem ),
+  eventId: (width: 3rem, color: blue )
+));
+
+th.mat-mdc-header-cell:first-of-type, td.mat-mdc-cell:first-of-type, td.mat-mdc-footer-cell:first-of-type {
+  padding-left: 10px;
+}
